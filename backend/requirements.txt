@@ -1,0 +1,21 @@
+# API Web (FastAPI) y servidor ASGI
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# Cliente HTTP / SOAP SIAC y Geocodificación
+httpx>=0.27.0
+requests>=2.31.0
+urllib3>=2.0.0
+
+# Motor de Clasificación IA (Gemini + Preprocesamiento de imágenes)
+google-genai>=1.0.0
+Pillow>=10.0.0
+
+# Validación de datos, zona horaria y configuración de entorno
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+tzdata>=2024.1
+
+# Pruebas automatizadas
+pytest>=8.0.0
