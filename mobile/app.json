@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Celaya Innova",
+    "slug": "celaya-innova",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/logo-celaya.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF7F0"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Celaya Innova utiliza la cámara para capturar evidencia fotográfica de reportes ciudadanos.",
+        "NSPhotoLibraryUsageDescription": "Celaya Innova accede a tus fotos para adjuntar evidencia a tus reportes ciudadanos.",
+        "NSLocationWhenInUseUsageDescription": "Celaya Innova utiliza tu ubicación para prellenar la calle y colonia del reporte ciudadano."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#611232",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
