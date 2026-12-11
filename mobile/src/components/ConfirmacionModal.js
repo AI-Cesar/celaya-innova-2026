@@ -51,6 +51,7 @@ export default function ConfirmacionModal({
   contactoInicial,
   onClose,
   onReporteEnviado,
+  onJumapaCompletado,
 }) {
   const insets = useSafeAreaInsets();
 
@@ -101,6 +102,12 @@ export default function ConfirmacionModal({
         'Enlace de JUMAPA',
         `Abre esta dirección en tu navegador:\n${url}`
       );
+    } finally {
+      if (onJumapaCompletado) {
+        onJumapaCompletado();
+      } else {
+        onClose();
+      }
     }
   };
 

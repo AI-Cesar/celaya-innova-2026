@@ -220,7 +220,11 @@ export default function MisReportesScreen({
               </View>
               <TouchableOpacity
                 style={styles.lookupCloseBtn}
-                onPress={() => setResultadoBusqueda(null)}
+                onPress={() => {
+                  setResultadoBusqueda(null);
+                  setFolioBusqueda('');
+                  setErrorBusqueda('');
+                }}
               >
                 <Ionicons name="close" size={16} color={COLORS.textSecondary} />
               </TouchableOpacity>

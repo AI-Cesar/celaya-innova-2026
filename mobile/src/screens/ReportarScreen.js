@@ -191,18 +191,26 @@ export default function ReportarScreen({
     }
   };
 
+  const limpiarFormulario = () => {
+    setModalVisible(false);
+    setResultadoIA(null);
+    setImagen(null);
+    setDescripcion('');
+    setCalle('');
+    setNumero('');
+    setColonia('');
+    setEntrecalle1('');
+    setEntrecalle2('');
+    setCoords(null);
+    setErrorForm('');
+  };
+
   const handleReporteConfirmado = ({
     listaActualizada,
     contactoActualizado,
     irAMisReportes,
   }) => {
-    setModalVisible(false);
-    setResultadoIA(null);
-    setImagen(null);
-    setDescripcion('');
-    setEntrecalle1('');
-    setEntrecalle2('');
-    setErrorForm('');
+    limpiarFormulario();
 
     if (onReporteCreado) {
       onReporteCreado({
@@ -419,6 +427,7 @@ export default function ReportarScreen({
                 onChangeText={setNumero}
                 placeholder="S/N"
                 placeholderTextColor={COLORS.textMuted}
+                keyboardType="number-pad"
               />
             </View>
           </View>
@@ -509,6 +518,7 @@ export default function ReportarScreen({
         contactoInicial={contactoGuardado}
         onClose={() => setModalVisible(false)}
         onReporteEnviado={handleReporteConfirmado}
+        onJumapaCompletado={limpiarFormulario}
       />
     </KeyboardAvoidingView>
   );
