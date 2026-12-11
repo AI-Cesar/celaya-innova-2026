@@ -432,7 +432,7 @@ export default function ConfirmacionModal({
       </View>
 
       {/* Mensaje ciudadano amable */}
-      {!!resultado.mensaje_ciudadano && (
+      {enCatalogoSiac && !!resultado.mensaje_ciudadano && (
         <View style={styles.citizenMessageBox}>
           <Ionicons
             name="chatbubble-ellipses-outline"
