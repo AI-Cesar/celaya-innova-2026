@@ -78,11 +78,10 @@ export default function MisReportesScreen({
   const [resultadoBusqueda, setResultadoBusqueda] = useState(null);
 
   // Refresco individual o global
-  const [refrescandoFolio, setRefrescandoFolio] = useState(null);
   const [refrescandoTodos, setRefrescandoTodos] = useState(false);
 
   const handleBuscarFolioManual = async () => {
-    const limpio = folioBusqueda.trim();
+    const limpio = folioBusqueda.replace(/#/g, '').trim();
     if (!limpio) {
       setErrorBusqueda('Escribe un número de folio para consultar su estatus.');
       return;
@@ -113,26 +112,6 @@ export default function MisReportesScreen({
       );
     } finally {
       setBuscandoFolio(false);
-    }
-  };
-
-  const handleRefrescarUno = async (folio) => {
-    setRefrescandoFolio(String(folio));
-    try {
-      const res = await consultarEstatusReporte(folio);
-      const lista = await actualizarEstatusReporteLocal(folio, res);
-      if (lista && onActualizarReportes) {
-        onActualizarReportes(lista);
-      }
-      if (resultadoBusqueda && String(resultadoBusqueda.folio) === String(folio)) {
-        setResultadoBusqueda(res);
-      }
-    } catch (error) {
-      setErrorBusqueda(
-        error?.message || `No se pudo actualizar el folio #${folio}.`
-      );
-    } finally {
-      setRefrescandoFolio(null);
     }
   };
 
@@ -186,11 +165,12 @@ export default function MisReportesScreen({
               style={styles.searchInput}
               value={folioBusqueda}
               onChangeText={(text) => {
-                setFolioBusqueda(text);
+                setFolioBusqueda(text.replace(/[^0-9]/g, ''));
                 if (errorBusqueda) setErrorBusqueda('');
               }}
-              placeholder="Ingresa número de folio..."
+              placeholder="Número de folio (Ej. 54217)"
               placeholderTextColor={COLORS.textMuted}
+              keyboardType="number-pad"
               returnKeyType="search"
               onSubmitEditing={handleBuscarFolioManual}
               autoCorrect={false}
@@ -311,7 +291,6 @@ export default function MisReportesScreen({
         </View>
       ) : (
         reportes.map((item) => {
-          const isRefreshing = refrescandoFolio === String(item.folio);
           const prioridadStyle =
             PRIORITY_STYLES[item.prioridad] || PRIORITY_STYLES.Media;
 
@@ -386,12 +365,6 @@ export default function MisReportesScreen({
                 </Text>
               </View>
 
-              {/* Línea de tiempo del avance del reporte */}
-              <SiacStatusBar
-                estatusCodigo={item.estatus_codigo}
-                observacion={item.observacion}
-              />
-
               {/* Footer con botón para actualizar estado */}
               <View style={styles.cardFooter}>
                 <Text style={styles.updatedAtText}>
@@ -399,26 +372,6 @@ export default function MisReportesScreen({
                     ? `Atención est.: ${item.tiempo_respuesta_dias}`
                     : 'Seguimiento en línea'}
                 </Text>
-
-                <TouchableOpacity
-                  style={styles.refreshBtn}
-                  onPress={() => handleRefrescarUno(item.folio)}
-                  disabled={isRefreshing || refrescandoTodos || item.pendiente_sincronizar}
-                  activeOpacity={0.8}
-                >
-                  {isRefreshing ? (
-                    <ActivityIndicator size={13} color={COLORS.primaryDark} />
-                  ) : (
-                    <Ionicons
-                      name="refresh-outline"
-                      size={15}
-                      color={COLORS.primaryDark}
-                    />
-                  )}
-                  <Text style={styles.refreshBtnText}>
-                    {isRefreshing ? 'Consultando...' : 'Actualizar estado'}
-                  </Text>
-                </TouchableOpacity>
               </View>
             </View>
           );
@@ -752,21 +705,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.textMuted,
     fontWeight: '500',
-  },
-  refreshBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: COLORS.primaryTint,
-    borderWidth: 1,
-    borderColor: '#E5CAD3',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: RADIUS.pill,
-  },
-  refreshBtnText: {
-    fontSize: 12.5,
-    fontWeight: '700',
-    color: COLORS.primaryDark,
   },
 });
