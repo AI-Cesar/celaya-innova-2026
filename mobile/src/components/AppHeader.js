@@ -28,10 +28,7 @@ export default function AppHeader({ onLogoPress }) {
 
         <View style={styles.titleGroup}>
           <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
-            Celaya Innova • Reporte Ciudadano
-          </Text>
-          <Text style={styles.subtitle} numberOfLines={1}>
-            Gobierno Municipal 2024–2027
+            Reporte Ciudadano
           </Text>
         </View>
       </View>
