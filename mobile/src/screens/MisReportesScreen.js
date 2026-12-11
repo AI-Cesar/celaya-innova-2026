@@ -168,7 +168,7 @@ export default function MisReportesScreen({
                 setFolioBusqueda(text.replace(/[^0-9]/g, ''));
                 if (errorBusqueda) setErrorBusqueda('');
               }}
-              placeholder="Número de folio (Ej. 54217)"
+              placeholder="Folio (Ej. 54217)"
               placeholderTextColor={COLORS.textMuted}
               keyboardType="number-pad"
               returnKeyType="search"

@@ -68,8 +68,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
+    textAlign: 'center',
     color: COLORS.textOnPrimary,
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: '700',
     letterSpacing: -0.2,
   },

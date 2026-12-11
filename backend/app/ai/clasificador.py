@@ -443,11 +443,10 @@ def analizar_reporte(
         resultado["claveArea"] = None
         resultado["claveServicio"] = None
         resultado["url_redireccion"] = None
-        if not resultado.get("mensaje_ciudadano"):
-            resultado["mensaje_ciudadano"] = (
-                "La fotografía y la descripción no coinciden. "
-                "Asegúrate de que ambos correspondan al mismo problema urbano."
-            )
+        resultado["mensaje_ciudadano"] = (
+            "La descripción no coincide con la imagen adjunta. "
+            "Por favor, edita la descripción o sube la imagen correcta."
+        )
         return resultado
 
     # Caso 1: Reporte inválido o spam -> limpiar todas las claves
