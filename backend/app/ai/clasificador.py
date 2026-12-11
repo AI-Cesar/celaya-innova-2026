@@ -115,6 +115,10 @@ def _obtener_cliente() -> genai.Client:
 class ResultadoClasificacion(BaseModel):
     """Esquema estricto que Gemini está obligado a respetar en su respuesta JSON."""
 
+    coincide_imagen_texto: bool = Field(
+        default=True,
+        description="False si se enviaron imagen y texto pero se contradicen (ej. foto de luminaria y texto de bache). True si coinciden o si solo se envió uno de los dos.",
+    )
     es_valido: bool = Field(
         description="True si es una incidencia ciudadana real en vía pública; False si es una foto/texto sin relación (selfie, juguete, comida, spam)."
     )
@@ -240,6 +244,7 @@ def _respuesta_error(
     agregando `"error"` para diagnóstico en el backend sin romper la app móvil.
     """
     return {
+        "coincide_imagen_texto": True,
         "es_valido": False,
         "es_jumapa": False,
         "en_catalogo_siac": False,
@@ -429,6 +434,21 @@ def analizar_reporte(
     )
     resultado["servicio_oficial"] = None
     resultado["tiempo_respuesta_dias"] = "No especificado"
+
+    # Caso 0: Contradicción entre fotografía y texto -> detener y pedir corrección
+    if tiene_imagen and texto_limpio and not resultado.get("coincide_imagen_texto", True):
+        resultado["es_valido"] = False
+        resultado["es_jumapa"] = False
+        resultado["en_catalogo_siac"] = False
+        resultado["claveArea"] = None
+        resultado["claveServicio"] = None
+        resultado["url_redireccion"] = None
+        if not resultado.get("mensaje_ciudadano"):
+            resultado["mensaje_ciudadano"] = (
+                "La fotografía y la descripción no coinciden. "
+                "Asegúrate de que ambos correspondan al mismo problema urbano."
+            )
+        return resultado
 
     # Caso 1: Reporte inválido o spam -> limpiar todas las claves
     if not resultado.get("es_valido"):

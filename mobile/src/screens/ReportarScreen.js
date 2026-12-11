@@ -169,6 +169,16 @@ export default function ReportarScreen({
         texto: textoLimpio,
         imagen,
       });
+
+      if (res?.coincide_imagen_texto === false) {
+        Alert.alert(
+          'La descripción no coincide con la imagen',
+          res.mensaje_ciudadano ||
+          'Lo que escribiste no coincide con lo que se observa en la fotografía. Por favor corrige la descripción o cambia la imagen antes de continuar.'
+        );
+        return;
+      }
+
       setResultadoIA(res);
       setModalVisible(true);
     } catch (error) {

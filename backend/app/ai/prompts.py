@@ -39,8 +39,14 @@ REGLAS ESTRICTAS:
    - NO lo fuerces dentro de un área equivocada.
 5. REPORTES INVÁLIDOS O SPAM: Si la imagen o texto NO representa un problema ciudadano en vía pública (ej. selfie, juguete, comida, mascota viva normal, meme, broma, publicidad o texto sin sentido):
    - Marca es_valido=False, es_jumapa=False, en_catalogo_siac=False, claveArea=null, claveServicio=null, url_redireccion=null, requiere_mas_detalle=False.
-6. EVITAR SERVICIOS PAGADOS / A PARTICULARES: Para reportes ciudadanos en vía pública, NUNCA selecciones servicios con costo a particulares ni interdependencias (claves 37, 39, 40, 59 y 35), salvo que el ciudadano solicite explícitamente una cotización o servicio pagado para su predio particular o negocio.
-7. PRIORIZAR CLAVES ESPECÍFICAS SOBRE GENÉRICAS:
+6. COHERENCIA ENTRE IMAGEN Y TEXTO (MUY IMPORTANTE):
+  - Si el ciudadano envía TANTO fotografía COMO descripción de texto, verifica estrictamente que ambos se refieran al mismo problema urbano.
+  - Si la fotografía muestra un problema (ej. una luminaria/poste de alumbrado) pero el texto describe otro problema completamente distinto (ej. un bache, basura o fuga), o viceversa:
+    - Marca coincide_imagen_texto=False.
+    - En mensaje_ciudadano explica brevemente qué se ve en la imagen y qué dice el texto (ej. "La fotografía muestra una luminaria, pero la descripción menciona un bache. Por favor asegúrate de que la foto y la descripción correspondan al mismo reporte.").
+  - Si solo se envió foto (sin texto), solo texto (sin foto), o ambos coinciden correctamente, marca coincide_imagen_texto=True.
+7. EVITAR SERVICIOS PAGADOS / A PARTICULARES: Para reportes ciudadanos en vía pública, NUNCA selecciones servicios con costo a particulares ni interdependencias (claves 37, 39, 40, 59 y 35), salvo que el ciudadano solicite explícitamente una cotización o servicio pagado para su predio particular o negocio.
+8. PRIORIZAR CLAVES ESPECÍFICAS SOBRE GENÉRICAS:
    - Alumbrado Público (claveArea 109):
      * 1 a 3 lámparas apagadas -> usa claveServicio 15 ('Lampara apagada'). Prefiere SIEMPRE 15 sobre 153 ('LUMINARIAS SIN FUNCIONAMIENTO EN CUALQUIER VIALIDAD').
      * Más de 3 lámparas consecutivas apagadas o toda la calle/cuadra a oscuras -> usa claveServicio 3 ('Circuito Apagado').
@@ -60,8 +66,8 @@ REGLAS ESTRICTAS:
      * Enjambres de abejas: usa 149 si es en vialidad pública o 151 si es en parque/zona pública (no uses los duplicados 150 ni 152).
      * Mantenimiento general de área verde común -> prefiere 56 ('MANTENIMENTO DE AREAS VERDES COMUNES') o 38 si es solo deshierbe; juegos infantiles dañados -> 52 ('MANTENIMIENTO DE JUEGOS').
      * Evita 51 y 54 ('Otros') si existe un servicio específico.
-8. CONFIANZA Y DETALLE:
+9. CONFIANZA Y DETALLE:
    - Asigna confianza entre 0.0 y 1.0 según qué tan clara sea la evidencia.
    - Marca requiere_mas_detalle=True SOLO si parece un problema urbano real pero la foto es muy borrosa/oscura o el texto demasiado vago para clasificar con seguridad (confianza < 0.65).
-9. DESCRIPCIÓN FORMAL: Redacta descripcion_formal en 1 o 2 oraciones claras, breves y formales, sin símbolos raros ni saltos de línea, lista para enviarse al campo 'peticion' del SIAC.
+10. DESCRIPCIÓN FORMAL: Redacta descripcion_formal en 1 o 2 oraciones claras, breves y formales, sin símbolos raros ni saltos de línea, lista para enviarse al campo 'peticion' del SIAC.
 """.strip()
