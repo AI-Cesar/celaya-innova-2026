@@ -20,6 +20,7 @@
       }
     },
     "android": {
+      "package": "com.celayainnova.reporteciudadano",
       "adaptiveIcon": {
         "backgroundColor": "#611232",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -27,13 +28,18 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "permissions": [
-        "CAMERA",
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION"
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3b298de9-e45e-4566-95b3-1c54303c142c"
+      }
     }
   }
 }

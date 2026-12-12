@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Técnico — Celaya Innova: Reporte Ciudadano Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Paleta Oficial PANTONE — Gobierno Municipal de Celaya 2024–2027
+       Fuente exacta: mobile/src/theme/colors.js
+       ========================================================================= */
+    :root {
+      --primary: #9B2247;         /* PANTONE 7420 C */
+      --primary-dark: #611232;    /* PANTONE 7421 C */
+      --primary-deep: #480C24;    /* Vino oscuro */
+      --primary-soft: #FDF4F6;    /* Fondo sutil guinda */
+      --primary-tint: #F7F1F3;    /* Tarjeta destacada suave */
+
+      --gold: #A57F2C;            /* PANTONE 1255 C */
+      --gold-light: #E6D194;      /* PANTONE 7402 C */
+      --gold-soft: #FFF5E9;       /* Aviso especial dorado suave */
+
+      --success: #1E5B4F;         /* PANTONE 626 C */
+      --success-dark: #002F2A;    /* PANTONE 627 C */
+      --success-soft: #EAF3F0;    /* Fondo suave verde */
+
+      --danger-strong: #B42318;
+      --danger-soft: #FEF2F2;
+
+      --bg-cream: #FAF7F0;        /* Fondo crema cálido */
+      --surface: #FFFFFF;         /* Superficie tarjeta */
+      --surface-alt: #F5F2EB;     /* Superficie secundaria cálida */
+      --border: #E6E1D5;          /* Borde sutil */
+      --border-strong: #D5CEC0;   /* Borde acentuado */
+
+      --text-primary: #161A1D;    /* PANTONE Neutral Black C */
+      --text-secondary: #57585A;  /* Texto secundario */
+      --text-muted: #98989A;      /* PANTONE Cool Gray 7 C */
+
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: #ECE8DF;
+      font-size: 10.5pt;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra flotante solo pantalla para facilitar impresión a PDF */
+    .print-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: 0 8px 24px rgba(22, 26, 29, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .print-toolbar span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .print-btn {
+      appearance: none;
+      border: none;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .print-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Contenedor editorial tipo hoja Carta */
+    .document-shell {
+      max-width: 215.9mm;
+      margin: 24px auto 48px;
+      background: var(--surface);
+      box-shadow: 0 12px 42px rgba(22, 26, 29, 0.12);
+    }
+
+    /* ==================== PORTADA FORMAL ==================== */
+    .cover-page {
+      min-height: 279mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover-top-band {
+      height: 12mm;
+      background: var(--primary-dark);
+    }
+    .cover-gold-bar {
+      height: 2.2mm;
+      background: var(--gold);
+    }
+
+    .cover-body {
+      flex: 1;
+      padding: 18mm 20mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10mm;
+      border-bottom: 1.5px solid var(--gold-light);
+    }
+
+    .cover-logo {
+      width: 225px;
+      height: auto;
+      display: block;
+    }
+
+    .cover-doc-badge {
+      text-align: right;
+    }
+    .cover-doc-badge .kicker {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cover-doc-badge .edition {
+      font-size: 9pt;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .cover-hero {
+      margin: 14mm 0 10mm;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      background: var(--primary-tint);
+      color: var(--primary-dark);
+      border: 1px solid #E5CAD3;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 32pt;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 92%;
+    }
+
+    .cover-rule {
+      width: 72px;
+      height: 3.5px;
+      background: var(--gold);
+      border-radius: 99px;
+      margin: 22px 0;
+    }
+
+    .cover-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 10mm;
+    }
+
+    .cover-highlight-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .cover-highlight-card .num {
+      font-family: var(--font-display);
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .cover-highlight-card .lbl {
+      font-size: 8.5pt;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .ficha-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ficha-header {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ficha-header span:last-child {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .ficha-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ficha-table th,
+    .ficha-table td {
+      padding: 8.5px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 9.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ficha-table tr:last-child th,
+    .ficha-table tr:last-child td {
+      border-bottom: none;
+    }
+    .ficha-table th {
+      width: 31%;
+      background: var(--bg-cream);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .ficha-table td a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .cover-footer {
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border);
+      padding: 12px 20mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: var(--text-secondary);
+    }
+    .cover-footer strong {
+      color: var(--primary-dark);
+      letter-spacing: 0.4px;
+    }
+
+    /* ==================== PÁGINAS INTERIORES ==================== */
+    .content-page {
+      padding: 14mm 18mm 18mm;
+    }
+
+    .toc-page {
+      padding: 14mm 18mm 18mm;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .running-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .running-banner .rb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .running-banner .rb-logo {
+      height: 24px;
+      width: auto;
+    }
+    .running-banner .rb-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+    }
+    .running-banner .rb-right {
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Tabla de contenidos */
+    .toc-title {
+      font-family: var(--font-display);
+      font-size: 20pt;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .toc-lead {
+      color: var(--text-secondary);
+      font-size: 9.8pt;
+      margin-bottom: 18px;
+    }
+    .toc-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .toc-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 6px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .toc-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11.5pt;
+      color: var(--primary);
+      min-width: 28px;
+    }
+    .toc-name {
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: var(--primary-dark);
+    }
+    .toc-desc {
+      font-size: 8.8pt;
+      color: var(--text-secondary);
+      margin-left: auto;
+      text-align: right;
+      max-width: 48%;
+    }
+
+    /* Secciones */
+    .section {
+      margin-bottom: 26px;
+    }
+    .section-break,
+    .page-break-before {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .section-kicker {
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 17.5pt;
+      line-height: 1.2;
+      color: var(--primary-dark);
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h2 .sec-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 12pt;
+      color: var(--primary-dark);
+      margin: 16px 0 7px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 12px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 9px;
+      color: var(--text-primary);
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 20px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    li strong {
+      color: var(--primary-dark);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 8.8pt;
+      background: var(--primary-tint);
+      color: var(--primary-dark);
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      border: 1px solid #EADCE1;
+    }
+
+    /* Callouts institucionales (alineados a Manual_SIAC_API.pdf) */
+    .callout {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout-wine {
+      background: var(--primary-tint);
+      border: 1px solid #E5CAD3;
+      border-left: 4px solid var(--primary);
+    }
+    .callout-gold {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-left: 4px solid var(--gold);
+    }
+    .callout-success {
+      background: var(--success-soft);
+      border: 1px solid #B5D7CD;
+      border-left: 4px solid var(--success);
+    }
+    .callout-title {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .callout-wine .callout-title { color: var(--primary-dark); }
+    .callout-gold .callout-title { color: #7A5B18; }
+    .callout-success .callout-title { color: var(--success-dark); }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* Tablas editoriales */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 8.8pt;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table.data-table thead {
+      display: table-header-group;
+    }
+    table.data-table thead th {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 8.5pt;
+      letter-spacing: 0.2px;
+    }
+    table.data-table tbody td {
+      padding: 7.5px 10px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    table.data-table tbody tr:nth-child(even) {
+      background: var(--bg-cream);
+    }
+    table.data-table tbody tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Badges HTTP y estado */
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .badge-get {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #B5D7CD;
+    }
+    .badge-post {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #E7B9C6;
+    }
+    .badge-gold {
+      background: var(--gold-soft);
+      color: #7A5B18;
+      border: 1px solid var(--gold-light);
+    }
+
+    /* Bloques de código estilo Manual SIAC */
+    .code-block {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin: 12px 0 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .code-header {
+      background: var(--gold-soft);
+      color: #7A5B18;
+      padding: 6px 13px;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      font-weight: 700;
+      border-bottom: 1px solid var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+    }
+    .code-block pre {
+      background: var(--primary-deep);
+      color: #FAF7F0;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 8.2pt;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Cajas de diagramas SVG */
+    .diagram-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.3pt;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Grid de métricas KPI */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary-dark);
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .metric-card.success { border-top-color: var(--success); }
+    .metric-card.gold { border-top-color: var(--gold); }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 17pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .metric-card.success .metric-val { color: var(--success); }
+    .metric-card.gold .metric-val { color: var(--gold); }
+    .metric-label {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .metric-sub {
+      font-size: 7.6pt;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tarjetas 2 columnas */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .mini-card h4 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+
+    /* Pie de documento */
+    .doc-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.2pt;
+      color: var(--text-secondary);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* ==================== REGLAS DE IMPRESIÓN (@media print) ==================== */
+    @page {
+      size: letter;
+      margin: 14mm 14mm 16mm 14mm;
+      @bottom-left {
+        content: "Manual Técnico · Celaya Innova — Reporte Ciudadano Inteligente";
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        font-size: 7.5pt;
+        color: #57585A;
+      }
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        font-size: 7.5pt;
+        font-weight: 700;
+        color: #611232;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 9.8pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .document-shell {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+      }
+      .cover-page {
+        min-height: 278mm;
+        height: 278mm;
+      }
+      .content-page,
+      .toc-page {
+        padding: 0;
+      }
+      a {
+        text-decoration: none;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      .callout,
+      .code-block,
+      .diagram-box,
+      .metric-grid,
+      .mini-card,
+      .ficha-box,
+      table.data-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Definición vectorial única del Logotipo Oficial de Celaya (mobile/assets/logo-celaya.svg) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="logo-celaya-oficial" viewBox="0 0 789.6 235.2">
+      <g>
+        <path fill="#A02241" d="M402.2,156.6c-6.9,3-14.9,4.6-23.5,4.6-15.5,0-29-5.4-38.7-14.6-9.6-9.1-15.3-22-15.3-37s5.7-27.8,15.3-37c9.7-9.2,23.2-14.6,38.8-14.6s16.4,1.6,23.4,4.5c7,3,12.9,7.4,17.7,13.2l.5.7-15.9,14.6-.6-.7c-3.2-3.7-6.9-6.5-10.9-8.4-4-1.9-8.4-2.8-13.1-2.8-8.9,0-16.6,3.1-22,8.5-5.4,5.4-8.5,13-8.5,22s3.1,16.6,8.5,22c5.4,5.4,13,8.5,22,8.5s9.1-.9,13.1-2.8c4-1.9,7.6-4.7,10.8-8.5l.6-.7,15.9,14.6-.5.7c-4.7,5.8-10.7,10.3-17.7,13.3h0ZM490.9,92.4c6.9,6.9,11.1,16.7,11.1,28.8s-.1,2.8-.3,4.3c0,.5,0,1-.1,1.7v.8h-56.7c1.1,4,3.4,7.2,6.7,9.5,3.5,2.5,8.2,3.8,13.7,3.8s7.2-.6,10.2-1.7c3-1.2,5.6-2.9,8.1-5.3l.7-.6,12.8,13.9-.5.6c-3.6,4.1-8.1,7.3-13.5,9.4-5.3,2.1-11.4,3.1-18.3,3.1-13.1,0-24-4.1-31.6-11-7.9-7.1-12.3-17.1-12.3-28.7s4.4-21.4,11.7-28.4c7.3-7.1,17.7-11.3,29.4-11.3s21.8,4,29,11.2h0ZM473.7,103.6c-3-2.6-7.1-4-11.7-4s-8.8,1.4-11.9,4c-2.8,2.4-4.8,5.7-5.7,9.9h35c-.9-4.1-2.9-7.5-5.7-9.9h0ZM534.5,159.5h-22.7V53.8h23.6v105.7h-.9ZM564.1,83.7c5.7-1.6,12-2.4,18.1-2.4,11.9,0,21.3,2.8,27.7,8.7,6.2,5.7,9.5,14.2,9.5,25.6v43.9h-22.2v-7.4c-2,2.4-4.5,4.4-7.6,5.8-4,1.8-8.8,2.7-14.5,2.7-8.8,0-15.9-2.4-20.9-6.4-5.3-4.3-8.1-10.3-8.1-17.3s2.7-13.4,8.7-17.5c5.4-3.7,13.4-5.9,24.6-5.9h16.4c-.2-4.1-1.5-7.3-4.1-9.5-2.7-2.3-6.8-3.6-12.4-3.6s-7.9.7-11.5,1.8c-3.6,1.2-7,2.9-9.6,5l-.9.7-8.7-16.9.6-.4c4.2-3,9.3-5.3,14.9-6.8h0ZM572.1,141.8c2,1.4,4.8,2.3,8.5,2.3s6.9-.8,9.6-2.6c2.5-1.6,4.4-3.9,5.6-6.9v-6.6h-14.1c-4.9,0-8.1.9-10,2.3-1.8,1.4-2.5,3.3-2.5,5.6s1.1,4.5,3,5.9h0ZM666.4,132l20.7-49.7h23l-34.6,81.2c-2.5,6.2-5.4,11-8.6,14.6-2.8-1.1-5.8-1.6-8.8-1.6-5.6,0-11.4,1.7-16.1,5-1.2-3.7-6.1-5-9.6-5s-5.3.9-7.5,2.3c-.6-.6-1.4-1.1-2.2-1.5l7.3-14.3.9.8c1.6,1.4,3.5,2.5,5.6,3.3,2,.8,4.1,1.2,6.2,1.2s5-.6,6.8-2c1.8-1.4,3.3-3.6,4.7-6.8v-.4c.1,0-32.9-76.8-32.9-76.8h24.5l20.6,49.7h0ZM724.4,83.7c5.7-1.6,12-2.4,18.1-2.4,11.9,0,21.3,2.8,27.7,8.7,6.2,5.7,9.5,14.2,9.5,25.6v43.9h-22.2v-7.4c-2,2.4-4.5,4.4-7.6,5.8-4,1.8-8.8,2.7-14.5,2.7-8.8,0-15.9-2.4-20.9-6.4-5.3-4.3-8.1-10.3-8.1-17.3s2.7-13.4,8.7-17.5c5.4-3.7,13.4-5.9,24.6-5.9h16.4c-.2-4.1-1.5-7.3-4.1-9.5-2.7-2.3-6.8-3.6-12.4-3.6s-7.9.7-11.5,1.8c-3.6,1.2-7,2.9-9.6,5l-.9.7-8.7-16.9.6-.4c4.2-3,9.3-5.3,14.9-6.8h0ZM732.4,141.8c2,1.4,4.8,2.3,8.5,2.3s6.9-.8,9.6-2.6c2.5-1.6,4.4-3.9,5.6-6.9v-6.6h-14.1c-4.9,0-8.1.9-10,2.3-1.8,1.4-2.5,3.3-2.5,5.6s1.1,4.5,3,5.9h0Z"/>
+        <path fill="#C69D57" d="M341.4,212.9c6.1,0,9.7-2.1,10.5-3.4,1.2-2.1,1.6-4.6,1.5-5.6,0-.7-.5-.9-1.2-.9-1,0-2.9,2.5-8.5,2.5s-5.9-1.1-7-3.9c8.7-.8,20.1-4.6,19.1-13.1-.5-4.3-4.2-7.6-11.3-7.6s-21.2,7.5-19.9,19.7c.9,7.9,8.1,12.3,16.7,12.3h0ZM343.3,187.3c1.1,0,1.8.7,1.9,1.7.4,3.9-4.1,6.2-9,7,.7-5.4,4.3-8.7,7-8.7h0ZM371.7,212.9c8.5,0,15-5.3,14.3-11.8-1-8.5-14-6.7-14.4-10.7-.2-1.5,1.3-2.5,3.1-2.5,4.1,0,6.1,3.5,6.9,3.5,1.6,0,5.1-4.3,4.9-5.9-.2-1.9-3.5-4.7-11.9-4.7s-15.1,4.8-14.4,10.6c1.1,9.7,14.1,8.5,14.5,12.1.1,1.3-1,2.2-3.1,2.2-4.7,0-7.1-4.2-8.1-4.2-1.8,0-5.8,3.8-5.5,5.8.2,1.8,5.6,5.5,13.8,5.5h0ZM404.1,206.9c.4,3.6,3,6,7.3,6s7.3-3.3,7.1-4.9c0-.6-.3-.9-1.2-.9s-2.3-.1-2.5-2c0-.4,0-1.4.4-5.2l3.2-29.5c.1-1.1-1.3-1.7-5.3-1.7s-5.7.8-5.8,1.9l-2.9,27c-.6,5.1-.6,7.5-.4,9.3h0ZM455.5,186.5c.3-2.5-4.9-5.7-11.6-5.7-11.5,0-23,8.5-21.6,20.8.8,7.6,6.5,11.3,12,11.3s6.2-1.4,9.1-4c1.4,2,3.7,4,5.8,4s7.7-4.9,7.5-6.7c-.1-1.2-2.2-1.1-2.5-3.6,0-.8,0-3.7.3-6.4l1-9.7h0ZM444.2,189.6l-1.2,11.8c-.2,2.2-2.1,4.2-4.6,4.2s-3.9-1.1-4.4-4.9c-.8-7.2,3.4-12.8,8-12.8s2.2.7,2.1,1.6h0ZM490.2,212.9c6.1,0,9.7-2.1,10.5-3.4,1.2-2.1,1.6-4.6,1.5-5.6,0-.7-.5-.9-1.2-.9-1,0-2.9,2.5-8.5,2.5s-5.9-1.1-7-3.9c8.7-.8,20.1-4.6,19.1-13.1-.5-4.3-4.2-7.6-11.3-7.6s-21.2,7.5-19.9,19.7c.9,7.9,8.1,12.3,16.7,12.3h0ZM492.1,187.3c1.1,0,1.8.7,1.9,1.7.4,3.9-4.1,6.2-9,7,.7-5.4,4.3-8.7,7-8.7h0ZM520.5,212.9c8.5,0,15-5.3,14.3-11.8-1-8.5-14-6.7-14.4-10.7-.2-1.5,1.3-2.5,3.1-2.5,4.1,0,6.1,3.5,6.9,3.5,1.6,0,5.1-4.3,4.9-5.9-.2-1.9-3.5-4.7-11.9-4.7s-15.1,4.8-14.4,10.6c1.1,9.7,14.1,8.5,14.5,12.1.1,1.3-1,2.2-3.1,2.2-4.7,0-7.1-4.2-8.1-4.2-1.8,0-5.8,3.8-5.5,5.8.2,1.8,5.6,5.5,13.8,5.5h0ZM541,190.4l-3.4,34.9c-.1,1.2.6,1.9,5.3,1.9s5.6-.7,5.7-1.9l1.3-12.9c1.3.4,2.6.5,4.2.5,10.2,0,20.5-8.4,19.1-21.2-.8-7.1-5.2-10.8-10.4-10.8s-7.5,1.5-10.6,4.4c-.8-2.5-2.3-4.4-4.4-4.4s-8.3,2.9-8.1,4.5c0,.6,1.2,1.7,1.4,3.7,0,.4,0,.8,0,1.4h0ZM551.8,192.4c.2-1.6,3.1-4.3,5.5-4.3s3.7,1.3,4,4.4c.8,7.6-2.3,13.3-6.4,13.3s-4-1-4.1-2.4c0-.7.2-2.4.4-4.4l.7-6.5h0ZM593,212.9c6.1,0,9.7-2.1,10.5-3.4,1.2-2.1,1.6-4.6,1.5-5.6,0-.7-.5-.9-1.2-.9-1,0-2.9,2.5-8.5,2.5s-5.9-1.1-7-3.9c8.7-.8,20.1-4.6,19.1-13.1-.5-4.3-4.2-7.6-11.3-7.6s-21.2,7.5-19.9,19.7c.9,7.9,8.1,12.3,16.7,12.3h0ZM594.9,187.3c1.1,0,1.8.7,1.9,1.7.4,3.9-4.1,6.2-9,7,.7-5.4,4.3-8.7,7-8.7h0ZM628.6,188.9c2.5,0,3.3,1.5,4.2,1.5,1.7,0,5.4-5.8,5.2-7.4-.1-1-2.6-2.2-5.5-2.2s-5.9,1.5-8.6,4.8c-.7-2.8-2.2-4.8-4.5-4.8s-8.2,2.9-8,4.5c0,.6,1.2,1.7,1.4,3.7,0,.4,0,.8,0,1.4l-2.1,20c-.1,1.2.6,1.9,5.2,1.9s5.5-.7,5.7-1.9l1.8-16.4c.2-2.3,2.8-5.1,5.3-5.1h0ZM669.7,186.5c.3-2.5-4.9-5.7-11.6-5.7-11.5,0-23,8.5-21.6,20.8.8,7.6,6.5,11.3,12,11.3s6.2-1.4,9.1-4c1.4,2,3.7,4,5.8,4s7.7-4.9,7.5-6.7c-.1-1.2-2.2-1.1-2.5-3.6,0-.8,0-3.7.3-6.4l1-9.7h0ZM658.4,189.6l-1.2,11.8c-.2,2.2-2.1,4.2-4.5,4.2s-3.9-1.1-4.4-4.9c-.8-7.2,3.4-12.8,8-12.8s2.2.7,2.1,1.6h0ZM677.6,189c0,.4,0,.8,0,1.4l-2,20c-.1,1.2.6,1.9,5.2,1.9s5.7-.7,5.8-1.9l1.8-18c.2-1.7,3.5-4.5,6.2-4.5s2.5,1.1,2.7,2.8c.4,3.3-1.8,12.9-1.4,16.3.4,3.6,3.1,6,7.6,6s7.3-3.3,7.1-4.9c0-.6-.3-.9-1.2-.9s-2.3-.1-2.5-2c-.3-2.8,2.1-13.3,1.6-17.9-.4-3.8-3.7-6.4-9-6.4s-7.6,1.5-10.7,4.2c-.8-2.5-2.2-4.2-4.3-4.2s-8.3,2.9-8.1,4.5c0,.6,1.2,1.7,1.4,3.7h0ZM728.8,188.5h1.6l-14.8,13.9c-2.6,2.4-3.1,3.4-2.5,8.5.1,1,.7,1.3,1.3,1.3h24c3.1,0,4-5.6,3.8-7.7,0-.7-.5-1-1-1s-7.5,1.7-14.3,1.7h-1.2l15.2-14.2c2.4-2.2,2.8-3.2,2.3-8.3-.1-1-.8-1.3-1.4-1.3h-23.4c-2.2,0-3.7,3.8-3.3,7.5,0,.7.4,1,1,1,.8,0,6.6-1.5,12.8-1.5h0ZM779.9,186.5c.3-2.5-4.9-5.7-11.6-5.7-11.5,0-23,8.5-21.6,20.8.8,7.6,6.5,11.3,12,11.3s6.2-1.4,9.1-4c1.4,2,3.7,4,5.8,4s7.7-4.9,7.5-6.7c-.1-1.2-2.2-1.1-2.5-3.6,0-.8,0-3.7.3-6.4l1-9.7h0ZM768.5,189.6l-1.2,11.8c-.2,2.2-2.1,4.2-4.6,4.2s-3.9-1.1-4.4-4.9c-.8-7.2,3.4-12.8,8-12.8s2.2.7,2.1,1.6h0Z"/>
+        <path fill="#A02241" d="M558.4,69.1c-.8.5-1.7.6-2.6.6-2.6,0-4.5-1.8-4.5-4.4s1.9-4.4,4.5-4.4,2.5.4,3.4,1.4l1.5-1.4c-1.2-1.3-2.9-2-5-2-3.9,0-6.7,2.7-6.7,6.4s2.8,6.4,6.7,6.4,3.6-.5,4.9-1.6v-5h-2.2v3.9h0ZM571.3,71.8c3.9,0,6.7-2.7,6.7-6.4s-2.8-6.4-6.7-6.4-6.7,2.7-6.7,6.4,2.8,6.4,6.7,6.4h0ZM571.3,69.7c-2.5,0-4.4-1.8-4.4-4.4s1.9-4.4,4.4-4.4,4.4,1.8,4.4,4.4-1.9,4.4-4.4,4.4h0ZM591.2,65.1c1-.5,1.6-1.5,1.6-2.7,0-2-1.6-3.2-4.6-3.2h-5.8v12.4h6.2c3.2,0,4.9-1.2,4.9-3.4s-.9-2.7-2.2-3.1h0ZM588,61c1.6,0,2.5.6,2.5,1.7s-.9,1.7-2.5,1.7h-3.3v-3.4h3.3ZM588.4,69.8h-3.7v-3.6h3.7c1.7,0,2.7.6,2.7,1.8s-.9,1.8-2.7,1.8h0ZM597.9,71.6h2.3v-12.4h-2.3v12.4h0ZM607.8,69.7v-3.4h6v-1.9h-6v-3.2h6.8v-1.9h-9.1v12.4h9.3v-1.9h-7ZM629.9,71.6l-2.9-4.1c1.7-.7,2.6-2,2.6-3.9,0-2.8-2-4.4-5.3-4.4h-5.1v12.4h2.3v-3.6h2.8c.2,0,.3,0,.5,0l2.5,3.6h2.5ZM627.4,63.6c0,1.6-1,2.5-3.1,2.5h-2.7v-5h2.7c2,0,3.1.9,3.1,2.5h0ZM643,59.1v8.4l-6.9-8.4h-1.9v12.4h2.3v-8.4l6.9,8.4h1.9v-12.4h-2.3ZM656.3,71.8c3.9,0,6.7-2.7,6.7-6.4s-2.8-6.4-6.7-6.4-6.7,2.7-6.7,6.4,2.8,6.4,6.7,6.4h0ZM656.3,69.7c-2.5,0-4.4-1.8-4.4-4.4s1.9-4.4,4.4-4.4,4.4,1.8,4.4,4.4-1.9,4.4-4.4,4.4h0ZM674.6,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM688.9,71.8c3,0,5.2-2.3,5.2-6.4s-2.2-6.4-5.2-6.4-5.2,2.3-5.2,6.4,2.2,6.4,5.2,6.4h0ZM688.9,69.8c-1.7,0-2.9-1.4-2.9-4.4s1.2-4.4,2.9-4.4,2.9,1.4,2.9,4.4-1.2,4.4-2.9,4.4h0ZM700.6,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM720.6,66.8h-2.2v-2.5h-2.2v2.5h-4.1l5.8-7.7h-2.5l-6.1,8v1.6h6.8v2.8h2.2v-2.8h2.2v-2h0ZM723.8,67.6h4.9v-1.8h-4.9v1.8h0ZM735.3,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM749.6,71.8c3,0,5.2-2.3,5.2-6.4s-2.2-6.4-5.2-6.4-5.2,2.3-5.2,6.4,2.2,6.4,5.2,6.4h0ZM749.6,69.8c-1.7,0-2.9-1.4-2.9-4.4s1.2-4.4,2.9-4.4,2.9,1.4,2.9,4.4-1.2,4.4-2.9,4.4h0ZM761.3,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM770.1,59.1v4.1h2.2v-2.1h4.9l-4.7,10.5h2.5l4.8-10.9v-1.5h-9.7Z"/>
+      </g>
+      <g>
+        <path fill="#C69D57" d="M210.5,213.1c10.2,3.2,20.8,5.2,31.3,6.1l-4.1,10.5c-13.4-1.4-26.8-4.4-39.7-9.4-8.7-3.4-17.3-7.6-25.4-12.9-41.5-11-77-40-80.9-97.7-.6-9.2,1.8-29.1-2.7-34.7-3.9-4.9-11.7-8.4-26.2-10.2l-4.2-.5-3.1-7.1,4.7-3.1c6.2-4.1,12-7.5,17.5-10.1,5.4-2.7,10.5-4.7,15.3-6.1,4.9-1.4,9.5-2.1,13.8-2.2,4.3,0,8.4.5,12.3,1.6,3.7,1.1,7.1,2.7,10.4,4.8,3.3,2.1,6.3,4.6,9.3,7.7,2.6,2.6,5.1,5.6,7.5,8.9,2.4,3.2,4.7,6.7,7,10.4.7-.6,1.5-1.1,2.2-1.6.9-.6,1.8-1.2,2.7-1.7,1.3-.8,2.7-1.5,4.1-2.1,1.4-.7,2.9-1.3,4.4-1.8,1.7-.6,3.5-1.2,5.2-1.6,1.8-.4,3.6-.8,5.4-1.1,1.8-.3,3.7-.5,5.6-.6,1.8-.1,3.7-.2,5.5-.2h129c-4.4,11.9-8.7,24-15.1,35-1.6,2.7-3.3,5.3-5.1,7.7-1.8,2.5-3.6,4.8-5.6,7-1.9,2.2-3.9,4.3-6,6.3-2.1,1.9-4.2,3.8-6.4,5.4-2.2,1.6-4.4,3.2-6.7,4.5-3.6,2.1-7.4,3.9-11.2,5.3-3.9,1.5-8,2.6-12,3.3-4.2.8-8.4,1.2-12.7,1.4-4.4.1-8.9,0-13.3-.6-4.2-.5-8.3-1.3-12.4-2.3-4.3-1-8.5-2.3-12.7-3.9-3.5-1.3-6.9-2.7-10.2-4.2-3.2-1.5-6.3-3.1-9.4-4.8v.5c.1.4.2.8.3,1.2.1.6.3,1.2.4,1.8.1.6.3,1.1.4,1.6.5,1.7,1.1,3.3,1.7,4.8.7,1.5,1.4,3,2.2,4.3.7,1.3,1.5,2.4,2.4,3.5.9,1.1,1.8,2.2,2.7,3.1.9.9,1.8,1.7,2.8,2.5,1,.8,2,1.5,3.1,2.2,1,.6,2,1.2,3,1.7,1.1.5,2.2,1,3.3,1.4,5.4,2,12.1,2.9,18.9,2.9h64.8c-1.6,4.2-3.2,8.4-4.8,12-12.4,29.4-30.9,44.5-53,49.4-5.4,1.2-10.7,1.8-16.2,1.8h0Z"/>
+        <path fill="#A02241" d="M243.2,188.7c8.8-6.4,16.4-15.5,22.2-27.1-15.4,0-31.3.4-46.6-.1-4.6-.2-9.3-.5-13.8-1.4-2.9-.5-5.6-1.3-8.2-2.3-1.4-.5-2.9-1.2-4.3-1.9-1.3-.7-2.7-1.4-4-2.2-1.4-.9-2.8-1.9-4.2-2.9-1.3-1-2.6-2.1-3.8-3.4-1.3-1.3-2.5-2.7-3.7-4.2-1.1-1.4-2.2-3-3.2-4.7-1-1.7-2-3.6-2.8-5.6-.8-1.9-1.6-4-2.2-6.1-.2-.7-.4-1.4-.6-2.2-.2-.7-.3-1.5-.5-2.3-1.3-6.7-1.6-13.5-.7-20,.9-6.4,2.9-12.6,6.1-18.3,1.4-2.6,3-5.1,4.9-7.5,1.6-2.2,3.4-4.3,5.3-6.3-.5,0-1,0-1.5.1-.8,0-1.6.2-2.4.3-1.5.2-2.9.5-4.4.9-1.4.4-2.8.8-4.2,1.3-1.3.5-2.7,1-4,1.7-1.3.6-2.5,1.3-3.8,2.1-1.2.8-2.4,1.6-3.6,2.6-1.1.9-2.3,1.9-3.3,3-1.1,1.1-2.2,2.3-3.2,3.4-1,1.2-2,2.4-3,3.5-1,1.2-1.9,2.4-2.7,3.6-.9,1.2-1.7,2.5-2.4,3.7-2.1,3.5-3.9,7-5.3,10.5-1.5,3.7-2.6,7.4-3.3,11.1-.8,3.8-1.2,7.6-1.2,11.4,0,3.9.2,7.7.9,11.5,1.8,10.5,6,20.3,12,28.9,1.2,1.8,2.5,3.5,3.9,5.1,19.5-3.4,35.4-3.8,50-1.4,14.4,2.4,27.5,7.5,41.6,15.1h0Z"/>
+        <path fill="#A02241" d="M179,100c18.3,3.1,35.7,1.5,49.4-4.5,11.9-5.2,21.1-13.8,25.7-25.5h-53.2c-1.1.8-2.2,1.7-3.3,2.6-3,2.4-5.7,5.1-8.1,8-2.5,2.9-4.6,6-6.3,9.1-1.5,2.6-2.6,5.3-3.5,7.9-.3.8-.5,1.6-.7,2.4h0Z"/>
+        <path fill="#A02241" d="M265.6,70c-5,16.6-16.9,28.6-32.8,35.5-11.8,5.1-25.7,7.5-40.6,6.8,2.5,1.2,5.1,2.3,7.8,3.3,4.1,1.6,8.3,2.9,12.5,4,4,1,8.1,1.8,12.2,2.3,3.8.5,7.7.6,11.5.5,3.7-.1,7.3-.5,10.9-1.2,3.4-.6,6.8-1.6,10.1-2.8,3.2-1.2,6.4-2.7,9.4-4.5,2-1.2,3.9-2.4,5.7-3.8,1.9-1.4,3.7-2.9,5.4-4.6,1.8-1.7,3.5-3.5,5.2-5.4,1.7-1.9,3.3-4,4.9-6.2,1.4-2,2.8-4.1,4.2-6.3,1.3-2.2,2.6-4.5,3.9-6.8,1-1.9,1.9-3.7,2.8-5.6.8-1.8,1.6-3.6,2.3-5.4h-35.4Z"/>
+        <path fill="#A02241" d="M103.8,109.1c2.2,32.7,16.1,54.9,35.7,69.3-3.9-5.4-7.1-10.8-9.8-17-2.6-5.9-4.4-12.2-5.5-18.6-.8-4.5-1.1-9-1-13.6,0-4.5.5-9,1.4-13.5.9-4.4,2.2-8.7,3.9-13,1.7-4.2,3.8-8.3,6.3-12.4.8-1.3,1.7-2.6,2.5-3.9.9-1.3,1.8-2.5,2.8-3.8.8-1,1.5-1.9,2.3-2.9.8-.9,1.5-1.8,2.3-2.6-2.2-3.7-4.4-7.1-6.6-10.2-2.2-3.1-4.5-5.9-6.8-8.4-2.4-2.5-4.9-4.7-7.4-6.4-2.5-1.7-5.2-3-8-3.8-2.6-.8-5.4-1.2-8.4-1.1-3,0-6.2.5-9.7,1.4-2.8.7-5.8,1.7-9,3-2.9,1.2-6,2.7-9.2,4.4,6.4,1.8,11.3,4.1,14.9,6.8,3.8,2.9,6,6.2,7.6,10,3.5,10,.9,24.8,1.7,36.2h0Z"/>
+        <path fill="#A02241" d="M171.6,192.4c21.3,9.8,42.6,10.7,60.5,2.8-10.8-5.3-21.1-9-32.2-10.8-11.5-1.9-24-1.9-38.8.2.5.5,1,.9,1.5,1.4,2.9,2.4,5.9,4.6,9.1,6.5h0Z"/>
+        <path fill="#007435" d="M29.8,8.5c0,.7,0,1.4,0,2,0,.6,0,1.3,0,2,0,1,0,1.9.1,2.9,0,1,.1,1.9.2,2.9,0,.6.1,1.3.2,1.9v1c.1,0,.9-6.6.9-6.6,5.5-3.2,11-6.3,16.5-9.5-.8,6.3-1.6,12.5-2.3,18.8l-13.1,7.5c.2,1,.5,1.9.7,2.8.3,1,.6,2,.9,3.1.3,1,.7,2.1,1.1,3.1.4,1,.8,2.1,1.2,3.1.4.9.7,1.8,1.1,2.6.4.9.8,1.7,1.2,2.6.3.7.7,1.4,1,2.1l.4.7.2-11,.3-.2c3.1-2.3,6.3-4.6,9.4-6.8l5.7-4.1v6.7c-.2,4-.2,8.1-.3,12.1v.2s-12.1,8.8-12.1,8.8c.8,1.3,1.6,2.5,2.4,3.7.9,1.3,1.8,2.6,2.8,3.9,1,1.3,2,2.6,3.1,3.8,1.1,1.3,2.2,2.5,3.3,3.6,1.2,1.2,2.3,2.4,3.6,3.6,1.2,1.2,2.5,2.3,3.8,3.4,1.2,1,2.3,1.9,3.5,2.8,1.2.9,2.4,1.8,3.7,2.6l.4.3-3.5,3.3-.3-.2c-.8-.6-1.6-1.1-2.4-1.7-.8-.6-1.6-1.2-2.4-1.8-.9-.7-1.9-1.5-2.8-2.2-.9-.8-1.8-1.5-2.7-2.3-.9-.8-1.7-1.6-2.6-2.4-.8-.8-1.7-1.6-2.5-2.5-.8-.8-1.6-1.6-2.3-2.5-.7-.8-1.4-1.6-2.1-2.4l-15,3.3c-4.8-4.1-9.6-8.3-14.4-12.4l6-1.3c4.1-.9,8.1-1.8,12.4-2.7h.2s3.4,2.9,3.4,2.9l-.4-.7c-.5-.8-1-1.7-1.5-2.5-.5-.8-1-1.7-1.4-2.5-.4-.8-.9-1.7-1.3-2.5-.4-.8-.8-1.5-1.1-2.3h-15.1c0,0-11.5-15-11.5-15h7.8c3.6,0,7.2,0,10.8,0h.3s3.4,4.5,3.4,4.5l-.2-.6c-.3-1-.6-2-.9-3-.4-1.3-.7-2.6-1-4-.3-1.3-.6-2.7-.8-4-.3-1.7-.6-3.5-.8-5.2-.2-1.7-.4-3.5-.5-5.3-.1-1.4-.2-2.8-.2-4.2,0-1.4,0-2.8,0-4.2v-.4s5.7,0,5.7,0v.4h0Z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Barra rápida solo en pantalla -->
+  <div class="print-toolbar no-print">
+    <span>Listo para entregar</span>
+    <button class="print-btn" onclick="window.print()">Imprimir / Guardar PDF (Ctrl + P)</button>
+  </div>
+
+  <div class="document-shell">
+
+    <!-- =====================================================================
+         PORTADA FORMAL
+         ===================================================================== -->
+    <section class="cover-page">
+      <div>
+        <div class="cover-top-band"></div>
+        <div class="cover-gold-bar"></div>
+      </div>
+
+      <div class="cover-body">
+        <div class="cover-header-row">
+          <svg class="cover-logo" viewBox="0 0 789.6 235.2" role="img" aria-label="Logo Oficial Gobierno Municipal de Celaya 2024–2027">
+            <use href="#logo-celaya-oficial" />
+          </svg>
+          <div class="cover-doc-badge">
+            <div class="kicker">Documentación Oficial</div>
+            <div class="edition">Hackathon Celaya Innova 2026</div>
+          </div>
+        </div>
+
+        <div class="cover-hero">
+          <div class="cover-pill">Manual Técnico · Arquitectura e Ingeniería</div>
+          <h1 class="cover-title">Celaya Innova<br />Reporte Ciudadano Inteligente</h1>
+          <p class="cover-subtitle">
+            Especificación técnica integral del sistema móvil, backend puente FastAPI, motor multimodal de Inteligencia Artificial (Gemini), integración SOAP con el SIAC Celaya, base de datos SQLite y despliegue en la nube.
+          </p>
+          <div class="cover-rule"></div>
+
+          <div class="cover-highlights">
+            <div class="cover-highlight-card">
+              <div class="num">13 / 13 (100%)</div>
+              <div class="lbl">Precisión en benchmark IA · 0% claves inventadas · 4.93 s latencia promedio</div>
+            </div>
+            <div class="cover-highlight-card">
+              <div class="num">72 Servicios</div>
+              <div class="lbl">Catálogo oficial vigente SIAC (Áreas 105, 106 y 109) + 423 colonias</div>
+            </div>
+            <div class="cover-highlight-card">
+              <div class="num">100% iOS / Android</div>
+              <div class="lbl">Monorepo React Native + Expo SDK 58 + Backend Docker en Render</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ficha-box">
+          <div class="ficha-header">
+            <span>Ficha Técnica del Proyecto</span>
+            <span>Versión 1.0.0 · Diciembre 2026</span>
+          </div>
+          <table class="ficha-table">
+            <tbody>
+              <tr>
+                <th>Nombre del Proyecto</th>
+                <td><strong>Celaya Innova — Reporte Ciudadano Inteligente</strong></td>
+              </tr>
+              <tr>
+                <th>Equipo</th>
+                <td>César Noé Martínez Rodríguez - Luis Enrique Calderón Galván - Eliceo Cárdenas Rodríguez (Universidad Politécnica de Guanajuato)</td>
+              </tr>
+              <tr>
+                <th>Fecha de Emisión</th>
+                <td>Diciembre 2026</td>
+              </tr>
+              <tr>
+                <th>Repositorio GitHub</th>
+                <td><a href="https://github.com/AI-Cesar/celaya-innova-2026">https://github.com/AI-Cesar/celaya-innova-2026</a></td>
+              </tr>
+              <tr>
+                <th>API REST / Swagger UI</th>
+                <td><a href="https://celaya-innova-2026.onrender.com/docs">https://celaya-innova-2026.onrender.com/docs</a></td>
+              </tr>
+              <tr>
+                <th>Stack Verificado</th>
+                <td>React Native 0.88 / Expo 58 · FastAPI / Python · Google Gemini (<code>gemini-3.5-flash-lite</code>) · SOAP 1.1 SIAC · SQLite WAL · Docker / Render</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <strong>GOBIERNO MUNICIPAL DE CELAYA 2024–2027 · CELAYA ES LA ESPERANZA</strong>
+        <span>Entregable Oficial · Manual Técnico</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TABLA DE CONTENIDOS
+         ===================================================================== -->
+    <section class="toc-page">
+      <div class="running-banner">
+        <div class="rb-left">
+          <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+          <span class="rb-title">Manual Técnico · Celaya Innova</span>
+        </div>
+        <span class="rb-right">Tabla de Contenidos</span>
+      </div>
+
+      <h2 style="border:none; margin-bottom:4px; padding-bottom:0;">Contenido del Documento</h2>
+      <p class="toc-lead">
+        Todos los endpoints, esquemas de base de datos, librerías y flujos documentados en este manual corresponden estrictamente al código real en <code>backend/</code> y <code>mobile/</code>.
+      </p>
+
+      <ul class="toc-list">
+        <li class="toc-item">
+          <a class="toc-link" href="#sec-1">
+            <span class="toc-num">01</span>
+            <span class="toc-name">Arquitectura General</span>
+            <span class="toc-desc">Diagrama visual de flujo completo y responsabilidades de cada capa</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#sec-2">
+            <span class="toc-num">02</span>
+            <span class="toc-name">Estructura del Monorepo</span>
+            <span class="toc-desc">Organización de backend/, mobile/ y docs/ del proyecto</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#sec-3">
+            <span class="toc-num">03</span>
+            <span class="toc-name">Motor de Inteligencia Artificial</span>
+            <span class="toc-desc">clasificador.py, prompts.py, Pydantic, candados y benchmark 13/13</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#sec-4">
+            <span class="toc-num">04</span>
+            <span class="toc-name">Integración SOAP SIAC, Geo y Base de Datos</span>
+            <span class="toc-desc">siac_client.py, geo.py, circuit breaker y esquema real en db.py</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#sec-5">
+            <span class="toc-num">05</span>
+            <span class="toc-name">Referencia de API REST</span>
+            <span class="toc-desc">Catálogo exhaustivo de endpoints reales de backend/app/main.py</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#sec-6">
+            <span class="toc-num">06</span>
+            <span class="toc-name">Instalación, Despliegue y Portabilidad iOS</span>
+            <span class="toc-desc">.env.example, local, Render + Docker, EAS Build APK y App Store</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL
+         ===================================================================== -->
+    <main class="content-page">
+
+      <!-- ==================== SECCIÓN 1: ARQUITECTURA ==================== -->
+      <section class="section" id="sec-1">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual Técnico · Arquitectura</span>
+          </div>
+          <span class="rb-right">Sección 01</span>
+        </div>
+
+        <div class="section-kicker">Diseño del Sistema</div>
+        <h2><span class="sec-num">01 ·</span>Arquitectura General</h2>
+
+        <p>
+          <strong>Celaya Innova</strong> adopta una arquitectura desacoplada de <strong>backend puente</strong>. La aplicación móvil (React Native / Expo) nunca interactúa directamente con la API de Gemini ni con el WebService SOAP municipal: toda petición pasa por el servidor <strong>FastAPI</strong> empaquetado en Docker y hospedado en Render, el cual protege credenciales, aplica candados de validación sobre el catálogo oficial, resguarda fotografías y coordenadas GPS en SQLite y traduce las operaciones al contrato SOAP del SIAC.
+        </p>
+
+        <!-- Diagrama SVG vectorial de arquitectura completa -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 920 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de Arquitectura de Celaya Innova">
+            <defs>
+              <marker id="arrow-wine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#611232" />
+              </marker>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#A57F2C" />
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E5B4F" />
+              </marker>
+            </defs>
+
+            <!-- Columna 1: App Móvil -->
+            <rect x="14" y="34" width="218" height="316" rx="14" fill="#FFFFFF" stroke="#9B2247" stroke-width="2" />
+            <rect x="14" y="34" width="218" height="44" rx="14" fill="#611232" />
+            <rect x="14" y="62" width="218" height="16" fill="#611232" />
+            <text x="123" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">App Móvil Ciudadana</text>
+            <text x="123" y="70" text-anchor="middle" fill="#E6D194" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">React Native 0.88 · Expo SDK 58</text>
+
+            <rect x="28" y="92" width="190" height="54" rx="8" fill="#FDF4F6" stroke="#E7B9C6" />
+            <text x="38" y="111" fill="#611232" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">ReportarScreen.js</text>
+            <text x="38" y="126" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Cámara / Galería (ImagePicker)</text>
+            <text x="38" y="139" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">GPS + Reverse Geocode nativo</text>
+
+            <rect x="28" y="156" width="190" height="52" rx="8" fill="#FFF5E9" stroke="#E6D194" />
+            <text x="38" y="175" fill="#7A5B18" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">ConfirmacionModal.js</text>
+            <text x="38" y="190" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Resumen IA editable + JUMAPA</text>
+            <text x="38" y="202" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Contacto opcional + Folio oficial</text>
+
+            <rect x="28" y="218" width="190" height="52" rx="8" fill="#EAF3F0" stroke="#B5D7CD" />
+            <text x="38" y="237" fill="#1E5B4F" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">MisReportesScreen.js</text>
+            <text x="38" y="252" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Búsqueda manual de folios</text>
+            <text x="38" y="264" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Barra de avance SiacStatusBar</text>
+
+            <rect x="28" y="280" width="190" height="56" rx="8" fill="#F5F2EB" stroke="#D5CEC0" />
+            <text x="38" y="298" fill="#161A1D" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">storage.js + api.js</text>
+            <text x="38" y="313" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8">AsyncStorage (contacto, historial)</text>
+            <text x="38" y="326" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8">XHR multipart · Warm-up /health</text>
+
+            <!-- Columna 2: Backend Puente FastAPI -->
+            <rect x="308" y="22" width="268" height="340" rx="14" fill="#FFFFFF" stroke="#611232" stroke-width="2.2" />
+            <rect x="308" y="22" width="268" height="46" rx="14" fill="#9B2247" />
+            <rect x="308" y="52" width="268" height="16" fill="#9B2247" />
+            <text x="442" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">Backend Puente FastAPI</text>
+            <text x="442" y="60" text-anchor="middle" fill="#E6D194" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Docker (Python 3.11-slim) · Render</text>
+
+            <rect x="324" y="82" width="236" height="62" rx="8" fill="#FAF7F0" stroke="#D5CEC0" />
+            <text x="334" y="100" fill="#611232" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">main.py (API REST + CORS)</text>
+            <text x="334" y="115" fill="#57585A" font-family="JetBrains Mono, monospace" font-size="8.6">POST /api/clasificar · /api/reportes</text>
+            <text x="334" y="128" fill="#57585A" font-family="JetBrains Mono, monospace" font-size="8.6">GET  /api/reportes/{folio}/estatus</text>
+            <text x="334" y="140" fill="#57585A" font-family="JetBrains Mono, monospace" font-size="8.6">/health · /catalogos · /mapa · /uploads</text>
+
+            <rect x="324" y="154" width="236" height="58" rx="8" fill="#FDF4F6" stroke="#E7B9C6" />
+            <text x="334" y="172" fill="#611232" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ai/clasificador.py + prompts.py</text>
+            <text x="334" y="187" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Pillow (EXIF + RGB + 1024px JPEG)</text>
+            <text x="334" y="201" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Pydantic + Candados 72 servicios</text>
+
+            <rect x="324" y="222" width="236" height="58" rx="8" fill="#FFF5E9" stroke="#E6D194" />
+            <text x="334" y="240" fill="#7A5B18" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">siac_client.py + Circuit Breaker</text>
+            <text x="334" y="255" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Escape XML (saxutils) · Parser JSON</text>
+            <text x="334" y="269" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Caché 1h · Cola PENDIENTE_SINCRONIZAR</text>
+
+            <rect x="324" y="290" width="236" height="58" rx="8" fill="#EAF3F0" stroke="#B5D7CD" />
+            <text x="334" y="308" fill="#1E5B4F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">geo.py + db.py</text>
+            <text x="334" y="323" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">BBox Celaya · Match difuso 423 colonias</text>
+            <text x="334" y="337" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Haversine 80m · Urgencia comunitaria</text>
+
+            <!-- Columna 3: Destinos externos / persistencia -->
+            <!-- 3A: Gemini -->
+            <rect x="654" y="22" width="252" height="102" rx="12" fill="#FFFFFF" stroke="#9B2247" stroke-width="1.8" />
+            <rect x="654" y="22" width="252" height="30" rx="12" fill="#480C24" />
+            <rect x="654" y="40" width="252" height="12" fill="#480C24" />
+            <text x="780" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">Motor IA · Google Gemini</text>
+            <text x="668" y="69" fill="#611232" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">gemini-3.5-flash-lite</text>
+            <text x="668" y="84" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Salida JSON validada con Pydantic</text>
+            <text x="668" y="98" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Coherencia foto-texto · Detección JUMAPA</text>
+            <text x="668" y="112" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">3 reintentos backoff · temp = 0.1</text>
+
+            <!-- 3B: SOAP SIAC -->
+            <rect x="654" y="140" width="252" height="106" rx="12" fill="#FFFFFF" stroke="#A57F2C" stroke-width="1.8" />
+            <rect x="654" y="140" width="252" height="30" rx="12" fill="#A57F2C" />
+            <rect x="654" y="158" width="252" height="12" fill="#A57F2C" />
+            <text x="780" y="159" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">WebService SOAP SIAC Celaya</text>
+            <text x="668" y="187" fill="#7A5B18" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700">http://siacApp.gob/</text>
+            <text x="668" y="202" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">ConsultaCatalogosSIAC (72 serv / 423 col)</text>
+            <text x="668" y="216" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">RegistraReporteSIAC → Folio Column1</text>
+            <text x="668" y="230" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">ConsultaEstatusReporteSIAC (Estados 1–4)</text>
+
+            <!-- 3C: SQLite + Nominatim -->
+            <rect x="654" y="262" width="252" height="102" rx="12" fill="#FFFFFF" stroke="#1E5B4F" stroke-width="1.8" />
+            <rect x="654" y="262" width="252" height="30" rx="12" fill="#1E5B4F" />
+            <rect x="654" y="280" width="252" height="12" fill="#1E5B4F" />
+            <text x="780" y="281" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">Base de Datos Propia + Geo</text>
+            <text x="668" y="309" fill="#1E5B4F" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SQLite WAL (/data/siac_bridge.db)</text>
+            <text x="668" y="324" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Fotos (/uploads, máx. 8 MB) + GPS lat/lon</text>
+            <text x="668" y="338" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Historial vinculado a folio_siac (UNIQUE)</text>
+            <text x="668" y="352" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">+ OpenStreetMap Nominatim (reverse geo)</text>
+
+            <!-- Flechas Móvil -> Backend -->
+            <line x1="232" y1="126" x2="304" y2="126" stroke="#611232" stroke-width="2" marker-end="url(#arrow-wine)" />
+            <text x="268" y="118" text-anchor="middle" fill="#611232" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">HTTPS REST</text>
+            <text x="268" y="140" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="7.8">multipart / JSON</text>
+
+            <line x1="304" y1="244" x2="235" y2="244" stroke="#1E5B4F" stroke-width="2" marker-end="url(#arrow-green)" />
+            <text x="268" y="236" text-anchor="middle" fill="#1E5B4F" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="700">Folio / Estatus</text>
+
+            <!-- Flechas Backend -> Externos -->
+            <path d="M 576 182 C 614 182, 616 74, 650 74" fill="none" stroke="#611232" stroke-width="2" marker-end="url(#arrow-wine)" />
+            <rect x="593" y="109" width="44" height="15" rx="4" fill="#FAF7F0" stroke="#E7B9C6" stroke-width="0.8" />
+            <text x="615" y="120" text-anchor="middle" fill="#611232" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700">GenAI</text>
+
+            <path d="M 576 248 C 612 248, 616 196, 650 196" fill="none" stroke="#A57F2C" stroke-width="2" marker-end="url(#arrow-gold)" />
+            <rect x="588" y="214" width="54" height="15" rx="4" fill="#FAF7F0" stroke="#E6D194" stroke-width="0.8" />
+            <text x="615" y="225" text-anchor="middle" fill="#7A5B18" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700">SOAP XML</text>
+
+            <path d="M 576 318 C 612 318, 616 318, 650 318" fill="none" stroke="#1E5B4F" stroke-width="2" marker-end="url(#arrow-green)" />
+            <rect x="588" y="297" width="54" height="15" rx="4" fill="#FAF7F0" stroke="#B5D7CD" stroke-width="0.8" />
+            <text x="615" y="308" text-anchor="middle" fill="#1E5B4F" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700">SQL + Geo</text>
+          </svg>
+          <div class="diagram-caption">
+            Figura 1. Arquitectura general de Celaya Innova — flujo completo entre la aplicación móvil, backend puente FastAPI, Gemini, SOAP SIAC y SQLite.
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>Decisiones clave en Mobile (<code>mobile/</code>)</h4>
+            <ul style="margin-bottom:0; font-size:9.2pt;">
+              <li><strong>Warm-up silencioso:</strong> <code>App.js</code> dispara <code>GET /health</code> al arrancar para despertar Render en segundo plano.</li>
+              <li><strong>Envío multipart robusto:</strong> <code>api.js</code> utiliza <code>XMLHttpRequest</code> nativo para <code>FormData</code>, evitando fallos de <code>fetch</code> + <code>AbortController</code> en Android/Expo.</li>
+              <li><strong>Persistencia sin cuentas:</strong> <code>storage.js</code> guarda contacto, historial de folios y URL de pruebas en <code>AsyncStorage</code>.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Decisiones clave en Backend (<code>backend/</code>)</h4>
+            <ul style="margin-bottom:0; font-size:9.2pt;">
+              <li><strong>Seguridad de llaves:</strong> <code>GEMINI_API_KEY</code> y las credenciales SOAP nunca se exponen en el cliente móvil.</li>
+              <li><strong>Resiliencia ante SIAC:</strong> Patrón <em>circuit breaker</em> con respaldo local en SQLite y reintento posterior (<code>/api/sincronizar</code>).</li>
+              <li><strong>Doble validación:</strong> Salida estructurada Pydantic + candados deterministas en Python contra los 72 servicios reales.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2: MONOREPO ==================== -->
+      <section class="section section-break" id="sec-2">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual Técnico · Estructura del Monorepo</span>
+          </div>
+          <span class="rb-right">Sección 02</span>
+        </div>
+
+        <div class="section-kicker">Organización del Código</div>
+        <h2><span class="sec-num">02 ·</span>Estructura del Monorepo</h2>
+
+        <p>
+          El repositorio unifica en una sola estructura el servidor puente (<code>backend/</code>), la aplicación móvil multiplataforma (<code>mobile/</code>), la configuración de contenedor raíz (<code>Dockerfile</code>, <code>.env.example</code>) y la documentación oficial (<code>docs/</code>).
+        </p>
+
+        <div class="code-block" style="margin:8px 0 10px;">
+          <div class="code-header">
+            <span>ÁRBOL DEL REPOSITORIO · celaya-innova-2026/</span>
+            <span>MONOREPO</span>
+          </div>
+          <pre style="font-size:7.4pt; line-height:1.34; padding:9px 12px;">celaya-innova-2026/
+├── Dockerfile                        # Contenedor Python 3.11-slim listo para Render
+├── .dockerignore                     # Excluye .env, mobile/, docs/, BD y cachés locales
+├── .env.example                      # Plantilla de variables de entorno (Gemini, SIAC, SQLite)
+├── backend/                          # Backend Puente FastAPI + Motor IA + SOAP + Tests
+│   ├── requirements.txt              # fastapi, uvicorn, google-genai, Pillow, httpx, pydantic, pytest
+│   ├── app/
+│   │   ├── main.py                   # Endpoints REST, CORS, StaticFiles (/uploads) y circuit breaker
+│   │   ├── config.py                 # Lectura de .env y clase Settings
+│   │   ├── db.py                     # Esquema SQLite (tabla reportes), WAL y zona horaria México
+│   │   ├── geo.py                    # BBox Celaya, Haversine, Nominatim y match difuso colonias
+│   │   ├── siac_client.py            # Cliente SOAP 1.1 SIAC con escape saxutils y parser JSON
+│   │   └── ai/
+│   │       ├── clasificador.py       # Preprocesamiento Pillow, Gemini, Pydantic y candados
+│   │       └── prompts.py            # Reglas de negocio (10 reglas) y URL oficial de JUMAPA
+│   ├── data/
+│   │   ├── catalogo_siac.json        # 72 servicios oficiales vigentes (áreas 105, 106 y 109)
+│   │   ├── catalogo_colonias.json    # 423 colonias oficiales limpias (sin clave placeholder 1)
+│   │   └── siac_bridge.db            # Base SQLite generada automáticamente en desarrollo
+│   ├── scripts/
+│   │   ├── descargar_catalogos.py    # Descarga/actualiza catálogos JSON en vivo desde SOAP SIAC
+│   │   └── probar_siac.py            # Herramienta CLI de verificación SOAP (--registrar / --estatus)
+│   ├── tests/
+│   │   ├── test_basico.py            # Pruebas pytest (SOAP, circuit breaker, precheck, CORS, API)
+│   │   ├── test_clasificador.py      # 4 pruebas unitarias offline + benchmark 13 casos Gemini
+│   │   └── fixtures/                 # Imágenes fixture: prueba.jpg, prueba2.jpg, prueba.jpeg
+│   └── uploads/                      # Evidencias fotográficas (servidas en /uploads)
+├── mobile/                           # Aplicación Móvil React Native 0.88 + Expo SDK 58
+│   ├── App.js · index.js             # Navegación de 2 pestañas, splash institucional y warm-up
+│   ├── app.json · eas.json           # Permisos Android/iOS, package ID y perfiles EAS Build
+│   ├── package.json                  # Dependencias Expo/RN verificadas
+│   ├── assets/                       # logo-celaya.svg/.png, íconos adaptativos y splash
+│   └── src/
+│       ├── screens/                  # ReportarScreen.js, MisReportesScreen.js
+│       ├── components/               # AppHeader, BottomTabBar, ConfirmacionModal, SiacStatusBar,
+│       │                             # ServerConfigModal, SplashView
+│       ├── services/                 # api.js (XHR/fetch), storage.js (AsyncStorage)
+│       └── theme/                    # colors.js (Paleta oficial PANTONE Celaya 2024–2027)
+└── docs/                             # Documentación entregable
+    ├── Manual_SIAC_API.pdf           # Especificación oficial del servicio SOAP SIAC
+    ├── MANUAL_TECNICO.md · Manual_Tecnico.html
+    └── MANUAL_USUARIO.md · Manual_Usuario.html</pre>
+        </div>
+
+        <table class="data-table" style="margin:8px 0 12px; font-size:8.45pt;">
+          <thead>
+            <tr>
+              <th style="width:18%;">Carpeta</th>
+              <th style="width:28%;">Tecnología Principal</th>
+              <th>Responsabilidad en el Proyecto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>backend/</code></td>
+              <td>FastAPI, Uvicorn, Python, Google GenAI, Pillow, httpx, SQLite 3</td>
+              <td>Expone la API REST consumida por la app, ejecuta la clasificación multimodal con Gemini, valida contra los 72 servicios SIAC, resuelve colonias/duplicados, consume SOAP SIAC y almacena evidencias fotográficas y GPS.</td>
+            </tr>
+            <tr>
+              <td><code>mobile/</code></td>
+              <td>React Native 0.88.2, React 19.3, Expo 58, AsyncStorage, EAS</td>
+              <td>Interfaz ciudadana en 2 pestañas (<em>Reportar</em> y <em>Mis Reportes</em>) con captura fotográfica, geolocalización automática, revisión inteligente, redirección a JUMAPA y seguimiento en tiempo real de folios.</td>
+            </tr>
+            <tr>
+              <td><code>docs/</code></td>
+              <td>Markdown (GitHub) + HTML imprimible a PDF + PDF SIAC</td>
+              <td>Concentra la especificación oficial del SOAP municipal (<code>Manual_SIAC_API.pdf</code>) y los manuales técnico y de usuario oficiales del hackathon en doble formato.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== SECCIÓN 3: MOTOR IA ==================== -->
+      <section class="section section-break" id="sec-3">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual Técnico · Motor de Inteligencia Artificial</span>
+          </div>
+          <span class="rb-right">Sección 03</span>
+        </div>
+
+        <div class="section-kicker">Clasificación Multimodal</div>
+        <h2><span class="sec-num">03 ·</span>Motor de Inteligencia Artificial</h2>
+
+        <p>
+          La arquitectura de IA separa la lógica de ejecución y salvaguardas en <code>backend/app/ai/clasificador.py</code> de las reglas de negocio y construcción del prompt en <code>backend/app/ai/prompts.py</code>. El sistema utiliza el SDK oficial <code>google-genai</code> con el modelo <code>gemini-3.5-flash-lite</code> (<code>temperature=0.1</code>, timeout HTTP configurable de <code>25,000 ms</code>).
+        </p>
+
+        <!-- Diagrama SVG del pipeline IA -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 900 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline de clasificación multimodal">
+            <defs>
+              <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#A57F2C" />
+              </marker>
+            </defs>
+            <!-- Paso 1 -->
+            <rect x="8" y="18" width="156" height="98" rx="10" fill="#FFFFFF" stroke="#9B2247" stroke-width="1.6" />
+            <rect x="8" y="18" width="156" height="24" rx="10" fill="#611232" />
+            <rect x="8" y="32" width="156" height="10" fill="#611232" />
+            <text x="86" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">1. Entrada Segura</text>
+            <text x="86" y="60" text-anchor="middle" fill="#161A1D" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">Foto (≤8 MB) y/o Texto</text>
+            <text x="86" y="76" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Recorte ≤1,000 chars</text>
+            <text x="86" y="90" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Delimitado """..."""</text>
+            <text x="86" y="104" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Anti prompt-injection</text>
+
+            <line x1="164" y1="67" x2="186" y2="67" stroke="#A57F2C" stroke-width="2" marker-end="url(#arr-p)" />
+
+            <!-- Paso 2 -->
+            <rect x="190" y="18" width="158" height="98" rx="10" fill="#FFFFFF" stroke="#9B2247" stroke-width="1.6" />
+            <rect x="190" y="18" width="158" height="24" rx="10" fill="#9B2247" />
+            <rect x="190" y="32" width="158" height="10" fill="#9B2247" />
+            <text x="269" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">2. Pillow Preproceso</text>
+            <text x="269" y="60" text-anchor="middle" fill="#161A1D" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">exif_transpose()</text>
+            <text x="269" y="76" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">RGBA/P → RGB blanco</text>
+            <text x="269" y="90" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Máx. 1024 px (LANCZOS)</text>
+            <text x="269" y="104" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">JPEG calidad 85 optim.</text>
+
+            <line x1="348" y1="67" x2="370" y2="67" stroke="#A57F2C" stroke-width="2" marker-end="url(#arr-p)" />
+
+            <!-- Paso 3 -->
+            <rect x="374" y="18" width="160" height="98" rx="10" fill="#FFFFFF" stroke="#480C24" stroke-width="1.6" />
+            <rect x="374" y="18" width="160" height="24" rx="10" fill="#480C24" />
+            <rect x="374" y="32" width="160" height="10" fill="#480C24" />
+            <text x="454" y="34" text-anchor="middle" fill="#E6D194" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">3. Gemini + Pydantic</text>
+            <text x="454" y="60" text-anchor="middle" fill="#161A1D" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700">gemini-3.5-flash-lite</text>
+            <text x="454" y="76" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Catálogo 72 servicios</text>
+            <text x="454" y="90" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">ResultadoClasificacion</text>
+            <text x="454" y="104" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Backoff 3x (1.5 / 3 / 6s)</text>
+
+            <line x1="534" y1="67" x2="556" y2="67" stroke="#A57F2C" stroke-width="2" marker-end="url(#arr-p)" />
+
+            <!-- Paso 4 -->
+            <rect x="560" y="18" width="162" height="98" rx="10" fill="#FFFFFF" stroke="#A57F2C" stroke-width="1.6" />
+            <rect x="560" y="18" width="162" height="24" rx="10" fill="#A57F2C" />
+            <rect x="560" y="32" width="162" height="10" fill="#A57F2C" />
+            <text x="641" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">4. Candados Post-IA</text>
+            <text x="641" y="60" text-anchor="middle" fill="#161A1D" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8" font-weight="600">Coherencia foto–texto</text>
+            <text x="641" y="76" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Bloqueo clave inexistente</text>
+            <text x="641" y="90" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Redirección JUMAPA</text>
+            <text x="641" y="104" text-anchor="middle" fill="#57585A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">0 servicios pagados</text>
+
+            <line x1="722" y1="67" x2="744" y2="67" stroke="#A57F2C" stroke-width="2" marker-end="url(#arr-p)" />
+
+            <!-- Paso 5 -->
+            <rect x="748" y="18" width="144" height="98" rx="10" fill="#EAF3F0" stroke="#1E5B4F" stroke-width="1.6" />
+            <rect x="748" y="18" width="144" height="24" rx="10" fill="#1E5B4F" />
+            <rect x="748" y="32" width="144" height="10" fill="#1E5B4F" />
+            <text x="820" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">5. JSON Enriquecido</text>
+            <text x="820" y="60" text-anchor="middle" fill="#002F2A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8" font-weight="700">Claves verificadas O(1)</text>
+            <text x="820" y="76" text-anchor="middle" fill="#1E5B4F" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">servicio_oficial</text>
+            <text x="820" y="90" text-anchor="middle" fill="#1E5B4F" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">tiempo_respuesta_dias</text>
+            <text x="820" y="104" text-anchor="middle" fill="#1E5B4F" font-family="Plus Jakarta Sans, sans-serif" font-size="8.3">Contrato sin crashes</text>
+          </svg>
+          <div class="diagram-caption">
+            Figura 2. Flujo interno de <code>analizar_reporte()</code> en <code>backend/app/ai/clasificador.py</code>.
+          </div>
+        </div>
+
+        <h3>3.1 Contrato de salida estructurada (Pydantic) y catálogo de 72 servicios</h3>
+        <p>
+          Al arrancar, el servidor carga en memoria <code>backend/data/catalogo_siac.json</code> con los <strong>72 servicios vigentes</strong> repartidos en 3 áreas activas del SIAC —<strong>Alumbrado Público (109: 38 servicios)</strong>, <strong>Parques y Jardines (105: 26 servicios)</strong> y <strong>Aseo Público (106: 8 servicios)</strong>— e indexa cada clave en <code>SERVICIOS_POR_CLAVE</code> para validación <code>O(1)</code>.
+        </p>
+        <p>
+          Gemini recibe <code>response_mime_type="application/json"</code> y <code>response_schema=ResultadoClasificacion</code>, forzando 13 campos tipados: <code>coincide_imagen_texto</code>, <code>es_valido</code>, <code>es_jumapa</code>, <code>en_catalogo_siac</code>, <code>claveArea</code>, <code>claveServicio</code>, <code>categoria_legible</code>, <code>prioridad</code> (<code>"Alta" | "Media" | "Baja"</code>), <code>confianza</code> (<code>0.0–1.0</code>), <code>requiere_mas_detalle</code>, <code>url_redireccion</code>, <code>descripcion_formal</code> y <code>mensaje_ciudadano</code>. Posteriormente se agregan <code>servicio_oficial</code> y <code>tiempo_respuesta_dias</code> normalizado (<code>"10 DÍ"</code> → <code>"10 días"</code>, <code>"1"</code> → <code>"1 día"</code>, <code>""</code> → <code>"No especificado"</code>).
+        </p>
+
+        <h3>3.2 Reglas de negocio, candados deterministas y tolerancia a fallos</h3>
+        <ul>
+          <li><strong>Preprocesamiento a 1024 px + corrección EXIF:</strong> <code>_preparar_imagen()</code> ejecuta <code>ImageOps.exif_transpose</code>, aplana transparencias RGBA/P sobre fondo blanco, redimensiona con <code>LANCZOS</code> a un máximo de 1024 px por lado y comprime a JPEG calidad 85 para reducir peso y latencia móvil.</li>
+          <li><strong>Candado anti-alucinaciones:</strong> Verifica que <code>claveServicio</code> exista en <code>SERVICIOS_POR_CLAVE</code> y sobrescribe <code>claveArea</code> y <code>claveServicio</code> con los enteros oficiales del catálogo. Si el modelo llegara a proponer una clave inexistente, la bloquea automáticamente (<code>en_catalogo_siac=False</code>, claves <code>None</code>, <code>confianza ≤ 0.4</code>, <code>requiere_mas_detalle=True</code>).</li>
+          <li><strong>Validación de coherencia imagen–texto (Caso 0):</strong> Si se envían fotografía y texto que se contradicen (ej. foto de luminaria + texto de bache), <code>coincide_imagen_texto=False</code> detiene el flujo, limpia las claves y la app solicita al ciudadano corregir antes de continuar.</li>
+          <li><strong>Detección de JUMAPA:</strong> Incidencias de agua potable, baja presión, fugas, medidores o drenaje activan <code>es_jumapa=True</code>, limpian claves SIAC y fuerzan <code>url_redireccion="http://ventanillavirtual.jumapacelaya.gob.mx/noagua"</code>.</li>
+          <li><strong>Exclusión de servicios con costo a particulares:</strong> La regla 7 de <code>prompts.py</code> prohíbe asignar a reportes en vía pública las 5 claves privadas/interinstitucionales: <code>35</code> (apoyo técnico interdependencias), <code>37</code> (recolección poda particulares), <code>39</code> (cotización poda/tala predios particulares), <code>40</code> (cotización limpieza baldío particular) y <code>59</code> (recolección especial comercios/industrias).</li>
+          <li><strong>Priorización de claves específicas y manejo seguro de errores:</strong> Se prefieren claves precisas sobre genéricas (ej. 1–3 lámparas apagadas → <code>15</code> sobre <code>153</code>; &gt;3 lámparas/cuadra → <code>3</code>; ruta de basura → <code>155</code>; árbol caído → <code>50</code>; abejas → <code>149</code>/<code>151</code> evitando duplicados <code>150</code>/<code>152</code>). Además, se configura <code>HARM_CATEGORY_DANGEROUS_CONTENT</code> en <code>BLOCK_ONLY_HIGH</code> (para permitir fotos de cables caídos o animales muertos), 3 reintentos exponenciales (<code>1.5 s / 3.0 s / 6.0 s</code>) ante errores <code>429/500/502/503/504</code> y respuestas controladas <code>_respuesta_error()</code> (<code>imagen_invalida</code>, <code>error_api_gemini</code>, <code>timeout_gemini</code>, <code>bloqueo_seguridad_o_vacio</code>, <code>error_interno</code>) que jamás derriban FastAPI.</li>
+        </ul>
+
+        <h3>3.3 Métricas reales del benchmark (<code>backend/tests/test_clasificador.py</code>)</h3>
+
+        <div class="metric-grid">
+          <div class="metric-card success">
+            <div class="metric-val">13 / 13</div>
+            <div class="metric-label">Precisión IA</div>
+            <div class="metric-sub">100.0% en casos reales</div>
+          </div>
+          <div class="metric-card success">
+            <div class="metric-val">0%</div>
+            <div class="metric-label">Claves Inventadas</div>
+            <div class="metric-sub">0 alucinaciones SIAC</div>
+          </div>
+          <div class="metric-card success">
+            <div class="metric-val">0</div>
+            <div class="metric-label">Servicios Pagados</div>
+            <div class="metric-sub">Excluidos {35,37,39,40,59}</div>
+          </div>
+          <div class="metric-card gold">
+            <div class="metric-val">4.93 s</div>
+            <div class="metric-label">Latencia Promedio</div>
+            <div class="metric-sub">gemini-3.5-flash-lite</div>
+          </div>
+        </div>
+
+        <table class="data-table" style="margin:8px 0 12px; font-size:8.45pt;">
+          <thead>
+            <tr>
+              <th style="width:32%;">Indicador Evaluado</th>
+              <th style="width:18%;">Resultado Real</th>
+              <th>Cobertura de Validación (<code>test_clasificador.py</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pruebas unitarias locales (offline)</strong></td>
+              <td><span class="badge badge-get">4 / 4 · 100%</span></td>
+              <td>Normalización <code>"10 DÍ" → "10 días"</code>, <code>"1" → "1 día"</code>, <code>"" → "No especificado"</code> y tolerancia sin crash ante bytes de imagen corrupta (<code>imagen_invalida</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Precisión multimodal (3 fotos + 10 textos)</strong></td>
+              <td><span class="badge badge-get">13 / 13 · 100%</span></td>
+              <td>Fotos fixture (juguete inválido, alumbrado nocturno, lámpara abierta diurna) + 1 lámpara (15), circuito (3), JUMAPA, bache fuera de catálogo, animal muerto, escombros, camión recolector (155), árbol caído (50), abejas (149/151 + "10 días") y spam.</td>
+            </tr>
+            <tr>
+              <td><strong>Integridad de claves SIAC</strong></td>
+              <td><span class="badge badge-get">0% inventadas</span></td>
+              <td>Invariante global validado contra <code>SERVICIOS_POR_CLAVE</code> (72 servicios oficiales).</td>
+            </tr>
+            <tr>
+              <td><strong>Exclusión de servicios con costo</strong></td>
+              <td><span class="badge badge-get">0 asignados</span></td>
+              <td>Ningún caso de vía pública asignó las claves <code>35, 37, 39, 40</code> o <code>59</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Latencia promedio de inferencia</strong></td>
+              <td><span class="badge badge-gold">4.93 s</span></td>
+              <td>Medida con <code>time.perf_counter()</code> incluyendo preprocesamiento Pillow y validación Pydantic.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== SECCIÓN 4: SIAC, GEO Y SQLITE ==================== -->
+      <section class="section section-break" id="sec-4">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual Técnico · Integración SIAC y Base de Datos</span>
+          </div>
+          <span class="rb-right">Sección 04</span>
+        </div>
+
+        <div class="section-kicker">Interoperabilidad Municipal</div>
+        <h2><span class="sec-num">04 ·</span>Integración SOAP SIAC, Geo y Base de Datos Propia</h2>
+
+        <h3>4.1 Cliente SOAP SIAC (<code>backend/app/siac_client.py</code>)</h3>
+        <p>
+          El cliente SOAP consume el namespace oficial <code>http://siacApp.gob/</code> sobre <code>httpx.post</code> (timeout <code>6.0 s</code>, configurable entre HTTP sandbox <code>http://td.celaya.biz:9095/WebService.asmx</code> y HTTPS <code>https://hackaton2026.celaya.gob.mx/WebService.asmx</code> con <code>SIAC_CA_BUNDLE</code> opcional):
+        </p>
+        <ul>
+          <li><strong>Escape seguro de XML:</strong> <code>_envelope()</code> sanitiza cada valor mediante <code>xml.sax.saxutils.escape(str(v))</code>, evitando XML inválido o inyección por caracteres especiales (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>) en descripciones ciudadanas.</li>
+          <li><strong>Extracción XML → JSON:</strong> <code>parse_response()</code> parsea la respuesta SOAP con <code>xml.etree.ElementTree</code>, busca el nodo <code>*Result</code>, decodifica el string JSON interno y devuelve la lista <code>Table</code>.</li>
+          <li><strong>Catálogos (<code>ConsultaCatalogosSIAC</code>):</strong> Consume <code>catalogoAreas</code>, <code>catalogoServiciosxArea</code> (respetando el parámetro literal <code>&lt;calveArea&gt;</code> del WSDL) y <code>catalogoColonias</code> (filtrando <code>claveColonia != 1</code> y la fila <code>SELECCIONE...</code>). En <code>main.py</code> se cachean en memoria por <code>3600 s</code> y las colonias cuentan con respaldo local en <code>backend/data/catalogo_colonias.json</code> (423 colonias).</li>
+          <li><strong>Registro (<code>RegistraReporteSIAC</code>):</strong> Envía los 11 campos oficiales (<code>claveServicio</code>, <code>claveColonia</code>, <code>calle</code>, <code>numero</code>, <code>entrecalle1</code>, <code>entrecalle2</code>, <code>peticion</code>, <code>nombreSolicitante</code>, <code>domicilioSolicitante</code>, <code>telefono</code>, <code>mail</code>) y extrae el folio entero <code>Column1</code>.</li>
+          <li><strong>Seguimiento (<code>ConsultaEstatusReporteSIAC</code>):</strong> Consulta por <code>Column1</code>, consolida múltiples filas, normaliza nombres de llaves con espacios (<code>"fecha Captura"</code> → <code>"fechaCaptura"</code>), ordena por <code>fechaModificacion</code>, concatena observaciones únicas con <code>" | "</code> y mapea los códigos oficiales: <code>1=NUEVO</code>, <code>2=EN PROCESO</code>, <code>3=TERMINADO</code>, <code>4=NO PROCEDE</code>.</li>
+          <li><strong>Circuit Breaker:</strong> <code>_try_register()</code> guarda primero el reporte en SQLite como <code>PENDIENTE_SINCRONIZAR</code>. Si SIAC responde con folio pasa a <code>SINCRONIZADO</code>; si falla, el reporte permanece a salvo con <code>siac_error</code> y puede reintentarse vía <code>POST /api/sincronizar</code>.</li>
+        </ul>
+
+        <h3>4.2 Resolución de <code>claveColonia</code> y deduplicación espacial (<code>backend/app/geo.py</code>)</h3>
+        <ul>
+          <li><strong>Cerco geográfico (<code>en_celaya</code>):</strong> Valida que latitud y longitud se encuentren dentro del polígono de Celaya, Gto. (<code>lat ∈ [20.40, 20.65]</code>, <code>lon ∈ [-101.00, -100.65]</code>); coordenadas fuera de rango regresan HTTP <code>422</code>.</li>
+          <li><strong>Coincidencia difusa de colonias (<code>match_colonia</code> + <code>reverse_geocode</code>):</strong> Normaliza acentos (Unicode NFD), puntos y mayúsculas para cruzar el texto de colonia contra el catálogo oficial usando <code>difflib.get_close_matches(cutoff=0.6)</code>. Si no viene <code>clave_colonia</code> ni coincide el texto, invoca OpenStreetMap Nominatim (<code>format=jsonv2</code>, <code>zoom=18</code>, timeout <code>5 s</code>) para resolver <code>colonia</code>, <code>calle</code> y <code>numero</code> automáticamente.</li>
+          <li><strong>Detección de duplicados cercanos (<code>haversine_m</code>):</strong> <code>POST /api/reportes/precheck</code> calcula la distancia geodésica en metros (<code>R = 6,371,000 m</code>) contra reportes activos (<code>estatus IS NULL OR IN (1,2)</code>) del mismo <code>clave_servicio</code> dentro de <code>DEDUP_RADIO_METROS=80</code> m, habilitando apoyo comunitario (<code>POST /api/reportes/{rep_id}/apoyar</code>) que recalcula <code>urgencia = clamp(0, 100, int(0.7 * severidad + min(apoyos * 6, 30)))</code>.</li>
+        </ul>
+
+        <div class="callout callout-gold">
+          <div class="callout-title">Justificación de la Base de Datos Propia (SQLite WAL + /uploads)</div>
+          <p>
+            El WebService SOAP <code>RegistraReporteSIAC</code> únicamente acepta campos textuales y claves numéricas: <strong>no admite archivos de fotografía ni coordenadas GPS (<code>lat</code>, <code>lon</code>)</strong>, ni soporta deduplicación espacial, apoyos ciudadanos ni cola de reintentos ante caídas. La base SQLite propia en <code>backend/app/db.py</code> (<code>PRAGMA journal_mode=WAL</code>, <code>foreign_keys=ON</code>, zona horaria <code>America/Mexico_City</code>) resguarda la evidencia visual (hasta 8 MB en <code>/uploads</code>) y la ubicación GPS exacta, ligando cada registro de manera unívoca al folio oficial municipal mediante <code>folio_siac INTEGER UNIQUE</code> (valor <code>Column1</code>).
+          </p>
+        </div>
+
+        <div class="page-break-before">
+          <div class="running-banner">
+            <div class="rb-left">
+              <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+              <span class="rb-title">Manual Técnico · Esquema de Base de Datos</span>
+            </div>
+            <span class="rb-right">Sección 04 (Cont.)</span>
+          </div>
+
+          <h3 style="margin-top:0;">4.3 Esquema real de la tabla <code>reportes</code> (<code>backend/app/db.py</code>)</h3>
+        <table class="data-table" style="margin:8px 0 12px; font-size:8.45pt;">
+          <thead>
+            <tr>
+              <th style="width:24%;">Columna</th>
+              <th style="width:31%;">Tipo / Restricción SQLite</th>
+              <th>Propósito</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>id</code></td><td><code>INTEGER PRIMARY KEY AUTOINCREMENT</code></td><td>Identificador local del reporte en el backend puente.</td></tr>
+            <tr><td><code>folio_siac</code></td><td><code>INTEGER UNIQUE</code></td><td>Folio oficial <code>Column1</code> retornado por <code>RegistraReporteSIAC</code>.</td></tr>
+            <tr><td><code>sync_status</code></td><td><code>TEXT NOT NULL DEFAULT 'PENDIENTE_SINCRONIZAR'</code></td><td>Estado de sincronización: <code>SINCRONIZADO</code> o <code>PENDIENTE_SINCRONIZAR</code>.</td></tr>
+            <tr><td><code>siac_error</code></td><td><code>TEXT</code></td><td>Último mensaje de error SOAP (truncado a 500 caracteres) si falló el envío.</td></tr>
+            <tr><td><code>clave_servicio</code>, <code>servicio</code></td><td><code>INTEGER NOT NULL</code> / <code>TEXT</code></td><td>Clave y nombre oficial del servicio municipal.</td></tr>
+            <tr><td><code>clave_colonia</code>, <code>colonia</code></td><td><code>INTEGER</code> / <code>TEXT</code></td><td>Clave resuelta por <code>match_colonia()</code> y nombre oficial de la colonia.</td></tr>
+            <tr><td><code>calle</code>, <code>numero</code>, <code>entrecalle1</code>, <code>entrecalle2</code></td><td><code>TEXT</code></td><td>Ubicación textual y referencias de esquina del reporte.</td></tr>
+            <tr><td><code>peticion</code></td><td><code>TEXT</code></td><td>Descripción formal aprobada por el ciudadano y enviada al SIAC.</td></tr>
+            <tr><td><code>nombre</code>, <code>domicilio</code>, <code>telefono</code>, <code>mail</code></td><td><code>TEXT</code></td><td>Datos de contacto del solicitante (con valores por defecto seguros si se omiten).</td></tr>
+            <tr><td><code>lat</code>, <code>lon</code></td><td><code>REAL</code></td><td>Coordenadas GPS precisas validadas dentro de Celaya (usadas en precheck y mapa GeoJSON).</td></tr>
+            <tr><td><code>foto_path</code></td><td><code>TEXT</code></td><td>Ruta física en disco; la API la expone como <code>foto_url: "/uploads/&lt;uuid&gt;.&lt;ext&gt;"</code>.</td></tr>
+            <tr><td><code>categoria</code></td><td><code>TEXT</code></td><td>Categoría ciudadana legible devuelta por la clasificación IA.</td></tr>
+            <tr><td><code>severidad</code>, <code>apoyos</code>, <code>urgencia</code></td><td><code>INTEGER</code> (defaults <code>50</code>, <code>0</code>, <code>50</code>)</td><td>Priorización inicial (<code>Alta=85, Media=55, Baja=25</code>), votos ciudadanos e índice <code>0–100</code>.</td></tr>
+            <tr><td><code>estatus</code>, <code>estatus_texto</code>, <code>observaciones</code></td><td><code>INTEGER</code> / <code>TEXT</code> / <code>TEXT</code></td><td>Último estado conocido del SIAC (<code>1..4</code>) y observaciones consolidadas.</td></tr>
+            <tr><td><code>created_at</code>, <code>updated_at</code></td><td><code>TEXT NOT NULL</code></td><td>Marcas ISO-8601 en zona horaria <code>America/Mexico_City</code> (<code>-6 hours</code>).</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.8pt; color:var(--text-secondary);">
+          <strong>Índices creados en <code>SCHEMA</code>:</strong> <code>idx_rep_servicio ON reportes(clave_servicio)</code> e <code>idx_rep_sync ON reportes(sync_status)</code>.
+        </p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 5: API REST ==================== -->
+      <section class="section section-break" id="sec-5">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual Técnico · Referencia de API REST</span>
+          </div>
+          <span class="rb-right">Sección 05</span>
+        </div>
+
+        <div class="section-kicker">Contrato HTTP · backend/app/main.py</div>
+        <h2><span class="sec-num">05 ·</span>Referencia de API REST</h2>
+
+        <p>
+          La API está construida con <strong>FastAPI 1.0.0</strong>, CORS habilitado (<code>allow_origins=["*"]</code>) y documentación interactiva OpenAPI en <code>https://celaya-innova-2026.onrender.com/docs</code>. A continuación se documentan todos los endpoints reales implementados en <code>backend/app/main.py</code>:
+        </p>
+
+        <table class="data-table" style="margin:8px 0 12px; font-size:8.45pt;">
+          <thead>
+            <tr>
+              <th style="width:9%;">Método</th>
+              <th style="width:24%;">Ruta</th>
+              <th style="width:31%;">Qué recibe</th>
+              <th style="width:36%;">Qué devuelve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/health</code></td>
+              <td>Sin parámetros.</td>
+              <td>Salud de SQLite y SOAP SIAC: <code>status</code> (<code>ok</code>/<code>degraded</code>), <code>db</code>, <code>siac</code>, <code>siac_error</code>, <code>siac_latency_ms</code>, <code>total_ms</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/clasificar</code><br /><span style="font-size:7.8pt; color:var(--text-secondary);">alias <code>/clasificar</code></span></td>
+              <td><code>multipart/form-data</code>: <code>texto</code> (Form, opcional) y/o <code>foto</code> o <code>imagen</code> (File, máx. 8 MB). Al menos uno obligatorio (<code>422</code> si vacío, <code>415</code> tipo inválido, <code>413</code> &gt;8 MB).</td>
+              <td>JSON de <code>analizar_reporte()</code>: <code>coincide_imagen_texto</code>, <code>es_valido</code>, <code>es_jumapa</code>, <code>en_catalogo_siac</code>, <code>claveArea</code>, <code>claveServicio</code>, <code>categoria_legible</code>, <code>prioridad</code>, <code>confianza</code>, <code>requiere_mas_detalle</code>, <code>url_redireccion</code>, <code>descripcion_formal</code>, <code>mensaje_ciudadano</code>, <code>servicio_oficial</code>, <code>tiempo_respuesta_dias</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/catalogos</code></td>
+              <td>Query opcional <code>clave_area</code> (<code>int</code>).</td>
+              <td>Sin parámetro: <code>areas</code>, <code>areas_fallback</code> (incl. área 157 inactiva si aplica), <code>colonias</code> y <code>jumapa_url</code>. Con <code>clave_area</code>: <code>{claveArea, servicios}</code>. (<code>503</code> si SIAC falla).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/reportes/precheck</code></td>
+              <td><code>Form</code>: <code>lat</code> (<code>float</code>), <code>lon</code> (<code>float</code>), <code>clave_servicio</code> (<code>int</code>).</td>
+              <td><code>{duplicado_probable, cercanos}</code> con reportes abiertos del mismo servicio a <code>≤ 80 m</code> ordenados por <code>distancia_m</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/reportes</code></td>
+              <td><code>multipart/form-data</code>: <code>clave_servicio</code> (obligatorio); opcionales <code>lat</code>, <code>lon</code>, <code>texto</code>, <code>categoria</code>, <code>servicio</code>, <code>prioridad</code>, <code>severidad</code>, <code>clave_colonia</code>, <code>colonia</code>, <code>calle</code>, <code>numero</code>, <code>entrecalle1</code>, <code>entrecalle2</code>, <code>nombre</code>, <code>domicilio</code>, <code>telefono</code>, <code>mail</code>, <code>foto</code> o <code>imagen</code>.</td>
+              <td><code>201 Created</code>: <code>{registrado, sync_status, folio_siac, Column1, folio, estatus_codigo, estatus_texto, fecha_registro, mensaje, reporte}</code>. Si es agua/drenaje devuelve <code>{registrado: false, redirigir_a, mensaje}</code>. <code>422</code> si fuera de Celaya o colonia sin resolver.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/reportes</code></td>
+              <td><code>application/json</code> (<code>ReporteJsonIn</code>): <code>claveServicio</code> obligatorio y campos opcionales equivalentes en camelCase/snake_case (sin adjunto binario).</td>
+              <td><code>201 Created</code>: Misma estructura de respuesta que <code>POST /api/reportes</code> con <code>foto_url: null</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/reportes/{rep_id}/apoyar</code></td>
+              <td>Path: <code>rep_id</code> (<code>int</code>, ID local en SQLite).</td>
+              <td>Registro actualizado con <code>apoyos + 1</code> y <code>urgencia</code> recalculada (<code>404</code> si no existe).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/reportes</code></td>
+              <td>Query opcional <code>limit</code> (<code>int</code>, default <code>50</code>, máx. <code>200</code>).</td>
+              <td>Lista JSON de reportes locales ordenados por <code>id DESC</code>, con <code>foto_url</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/reportes/{folio}/estatus</code><br /><span style="font-size:7.8pt; color:var(--text-secondary);">alias <code>/reportes/{folio}/estatus</code></span></td>
+              <td>Path: <code>folio</code> (<code>int</code>, folio oficial SIAC <code>Column1</code>).</td>
+              <td>Estatus en vivo desde SIAC (sincronizando SQLite si existe local): <code>Column1</code>, <code>folio</code>, <code>folio_siac</code>, <code>estatus</code>, <code>estatus_codigo</code>, <code>estatus_texto</code>, <code>observacion</code>/<code>observaciones</code>, <code>fecha_captura</code>, <code>fecha_actualizacion</code>, <code>categoria_legible</code>, <code>servicio_oficial</code>, <code>reporte</code>, <code>estatus_en_vivo</code>, <code>aviso</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/reportes/{rep_id}</code></td>
+              <td>Path: <code>rep_id</code> (<code>int</code>, ID local en SQLite).</td>
+              <td><code>{reporte, estatus_en_vivo, aviso}</code> actualizando estatus en vivo si tiene <code>folio_siac</code> (<code>404</code> si no existe).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/sincronizar</code></td>
+              <td>Sin parámetros.</td>
+              <td><code>{pendientes, sincronizados}</code> tras reintentar ante SIAC todos los reportes en <code>PENDIENTE_SINCRONIZAR</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/mapa/incidencias</code></td>
+              <td>Sin parámetros.</td>
+              <td><code>FeatureCollection</code> GeoJSON con puntos <code>[lon, lat]</code> y propiedades <code>id</code>, <code>folio_siac</code>, <code>servicio</code>, <code>estatus</code>, <code>urgencia</code>, <code>apoyos</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/uploads/{archivo}</code></td>
+              <td>Path: nombre del archivo UUID guardado.</td>
+              <td>Archivo estático de evidencia fotográfica (montaje <code>StaticFiles</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== SECCIÓN 6: INSTALACIÓN, DESPLIEGUE E iOS ==================== -->
+      <section class="section section-break" id="sec-6">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual Técnico · Instalación, Despliegue y Portabilidad</span>
+          </div>
+          <span class="rb-right">Sección 06</span>
+        </div>
+
+        <div class="section-kicker">Operación y Escalabilidad</div>
+        <h2><span class="sec-num">06 ·</span>Instalación, Despliegue y Portabilidad iOS</h2>
+
+        <h3>6.1 Requisitos y variables de entorno (<code>.env.example</code>)</h3>
+        <p>
+          <strong>Requisitos:</strong> Python <strong>3.13</strong> en desarrollo local <em>(imagen Docker oficial basada en <code>python:3.11-slim</code>)</em>, <strong>Node.js</strong> (LTS v20+) y npm, <strong>Expo</strong> (<code>npx expo</code>), <strong>EAS CLI</strong> (<code>&gt;= 12.0.0</code>) y llave activa <code>GEMINI_API_KEY</code>.
+        </p>
+
+        <table class="data-table" style="margin:8px 0 12px; font-size:8.45pt;">
+          <thead>
+            <tr>
+              <th style="width:27%;">Variable</th>
+              <th style="width:37%;">Valor por Defecto / Ejemplo</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GEMINI_API_KEY</code></td><td><code>tu_api_key_de_gemini_aqui</code></td><td>Llave obligatoria de Google Gemini para <code>google-genai</code>.</td></tr>
+            <tr><td><code>GEMINI_MODEL</code></td><td><code>gemini-3.5-flash-lite</code></td><td>Modelo multimodal empleado por <code>clasificador.py</code>.</td></tr>
+            <tr><td><code>GEMINI_TIMEOUT_MS</code></td><td><code>25000</code></td><td>Timeout HTTP en milisegundos hacia Gemini (mín. seguro <code>5000</code>).</td></tr>
+            <tr><td><code>SIAC_ENDPOINT_HTTP</code></td><td><code>http://td.celaya.biz:9095/WebService.asmx</code></td><td>Endpoint SOAP de pruebas municipal (activo por defecto).</td></tr>
+            <tr><td><code>SIAC_ENDPOINT_HTTPS</code></td><td><code>https://hackaton2026.celaya.gob.mx/WebService.asmx</code></td><td>Endpoint SOAP sobre HTTPS.</td></tr>
+            <tr><td><code>SIAC_USE_HTTPS</code></td><td><code>false</code></td><td>Activa (<code>true</code>) el uso del endpoint HTTPS.</td></tr>
+            <tr><td><code>SIAC_CA_BUNDLE</code></td><td><em>(vacío)</em></td><td>Ruta opcional a certificado <code>.pem</code> si <code>SIAC_USE_HTTPS=true</code>.</td></tr>
+            <tr><td><code>SIAC_TIMEOUT_SECONDS</code></td><td><code>6.0</code></td><td>Timeout por llamada SOAP hacia el SIAC.</td></tr>
+            <tr><td><code>SIAC_URL</code></td><td><code>https://hackaton2026.celaya.gob.mx/WebService.asmx</code></td><td>URL consultada por <code>backend/scripts/descargar_catalogos.py</code>.</td></tr>
+            <tr><td><code>DATABASE_URL</code></td><td><code>sqlite:///./backend/data/siac_bridge.db</code></td><td>Ruta SQLite (en Docker: <code>sqlite:////data/siac_bridge.db</code>).</td></tr>
+            <tr><td><code>UPLOAD_DIR</code></td><td><code>./backend/uploads</code></td><td>Directorio de fotografías (en Docker: <code>/data/uploads</code>).</td></tr>
+            <tr><td><code>CATALOG_TTL_SECONDS</code></td><td><code>3600</code></td><td>TTL en segundos de la caché en memoria de catálogos SIAC.</td></tr>
+            <tr><td><code>DEDUP_RADIO_METROS</code></td><td><code>80</code></td><td>Radio en metros para detección espacial de reportes duplicados.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>6.2 Ejecución en local (Backend y App Móvil)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>ENTORNO LOCAL · FASTAPI + PRUEBAS + EXPO</span>
+            <span>BASH / POWERSHELL</span>
+          </div>
+          <pre># 1. Backend: entorno virtual, dependencias y variables
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1                # Linux/macOS: source .venv/bin/activate
+pip install -r backend/requirements.txt
+cp .env.example .env                        # Configurar GEMINI_API_KEY
+
+# 2. Pruebas automatizadas y benchmark IA (opcional: descargar catálogos / probar SIAC)
+pytest backend/tests/test_basico.py
+python backend/tests/test_clasificador.py
+
+# 3. Levantar API local (Swagger disponible en http://localhost:8000/docs)
+uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
+
+# 4. App móvil (en otra terminal)
+cd mobile
+npm install
+npx expo start</pre>
+        </div>
+
+        <h3>6.3 Despliegue en Render con Docker y compilación de APK con EAS Build</h3>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>Render + Docker (<code>Dockerfile</code>)</h4>
+            <ol style="font-size:8.9pt; margin-bottom:0;">
+              <li>Crear un <strong>Web Service</strong> en Render apuntando a <code>AI-Cesar/celaya-innova-2026</code> con entorno <strong>Docker</strong>.</li>
+              <li>El <code>Dockerfile</code> usa <code>python:3.11-slim</code>, usuario sin privilegios <code>appuser</code>, <code>TZ=America/Mexico_City</code>, volumen <code>/data</code> y arranca <code>uvicorn</code> en <code>${PORT:-8000}</code>.</li>
+              <li>Configurar <code>GEMINI_API_KEY</code> en variables de entorno (y montar Persistent Disk en <code>/data</code> en operación continua).</li>
+              <li>Validar en <code>/health</code> y <code>/docs</code>.</li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <h4>EAS Build Android (<code>mobile/eas.json</code>)</h4>
+            <p style="font-size:8.9pt; margin-bottom:6px;">
+              Identificador de paquete configurado: <code>com.celayainnova.reporteciudadano</code>.
+            </p>
+            <div class="code-block" style="margin:0;">
+              <pre style="padding:8px 10px; font-size:7.9pt;">cd mobile
+npx eas-cli@latest login
+
+# APK instalable directo (perfil preview)
+npx eas-cli@latest build -p android --profile preview
+
+# App Bundle (.aab) para Play Store
+npx eas-cli@latest build -p android --profile production</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success">
+          <div class="callout-title">Portabilidad 100% compatible con iOS (Apple App Store)</div>
+          <p>
+            Aunque el entregable instalable para la evaluación del hackathon se distribuye como APK de Android, <strong>la misma base de código en <code>mobile/</code> (React Native 0.88 + Expo SDK 58) es 100% compatible con iOS sin reescritura</strong>. Todas las librerías nativas empleadas (<code>expo-image-picker</code>, <code>expo-location</code>, <code>@react-native-async-storage/async-storage</code>, <code>react-native-safe-area-context</code> y <code>@expo/vector-icons</code>) son multiplataforma; además, <code>mobile/app.json</code> ya incluye soporte iPad (<code>supportsTablet: true</code>) y los tres textos de privacidad exigidos por Apple (<code>NSCameraUsageDescription</code>, <code>NSPhotoLibraryUsageDescription</code> y <code>NSLocationWhenInUseUsageDescription</code>), así como adaptaciones <code>Platform.OS === 'ios'</code> en vistas y tipografía. Para adopción municipal oficial en App Store solo se requiere asignar <code>ios.bundleIdentifier</code>, vincular la cuenta de Apple Developer Program y compilar en la nube con <code>npx eas-cli@latest build --platform ios --profile production</code>.
+          </p>
+        </div>
+
+        <div class="doc-footer">
+          <span><strong>Celaya Innova — Reporte Ciudadano Inteligente</strong> · Manual Técnico v1.0.0</span>
+          <span>Gobierno Municipal de Celaya 2024–2027 · Diciembre 2026</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

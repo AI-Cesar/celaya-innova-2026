@@ -9,13 +9,13 @@
  */
 
 export const USE_MOCK = false;
-export const DEFAULT_API_BASE_URL = 'http://192.168.1.3:8000';
+export const DEFAULT_API_BASE_URL = 'https://celaya-innova-2026.onrender.com';
 export let API_BASE_URL = DEFAULT_API_BASE_URL;
 export const JUMAPA_URL = 'http://ventanillavirtual.jumapacelaya.gob.mx/noagua';
 
-const CLASSIFY_TIMEOUT_MS = 45000;
-const REQUEST_TIMEOUT_MS = 25000;
-const HEALTH_TIMEOUT_MS = 6000;
+const CLASSIFY_TIMEOUT_MS = 60000;
+const REQUEST_TIMEOUT_MS = 60000;
+const HEALTH_TIMEOUT_MS = 60000;
 
 const ESTATUS_TEXTO_MAP = {
   1: 'Recibido',
@@ -31,12 +31,25 @@ const OBSERVACION_POR_ESTATUS = {
   4: 'El reporte fue marcado como no procedente. Verifica los datos o levanta un nuevo reporte.',
 };
 
+export function esIpLocal(url) {
+  const texto = String(url || '').trim().toLowerCase();
+  if (!texto) return false;
+  return (
+    /^https?:\/\/192\.168\.\d{1,3}\.\d{1,3}(:\d+)?(\/|$)/.test(texto) ||
+    /^https?:\/\/10\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d+)?(\/|$)/.test(texto) ||
+    /^https?:\/\/127\.0\.0\.1(:\d+)?(\/|$)/.test(texto) ||
+    /^https?:\/\/localhost(:\d+)?(\/|$)/.test(texto) ||
+    /^192\.168\.\d{1,3}\.\d{1,3}/.test(texto)
+  );
+}
+
 export function normalizarBaseUrl(valor) {
   const limpio = String(valor || '').trim().replace(/\/+$/, '');
   if (!limpio) return DEFAULT_API_BASE_URL;
   if (/^https?:\/\//i.test(limpio)) return limpio;
   if (limpio.includes(':')) return `http://${limpio}`;
-  return `http://${limpio}:8000`;
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(limpio)) return `http://${limpio}:8000`;
+  return `https://${limpio}`;
 }
 
 export function getApiBaseUrl() {
@@ -118,7 +131,7 @@ function enviarFormData(url, formData, timeoutMs = REQUEST_TIMEOUT_MS) {
     xhr.ontimeout = () => {
       reject(
         new Error(
-          'La conexión tardó demasiado. Verifica tu red Wi-Fi e intenta de nuevo.'
+          'El servidor tardó demasiado en responder. Verifica tu conexión a internet e intenta de nuevo.'
         )
       );
     };
@@ -127,7 +140,7 @@ function enviarFormData(url, formData, timeoutMs = REQUEST_TIMEOUT_MS) {
       console.warn('Error XHR enviando FormData a', url, e);
       reject(
         new Error(
-          'No se pudo enviar la información al servidor. Verifica tu conexión Wi-Fi e intenta de nuevo.'
+          'No se pudo enviar la información al servidor. Verifica tu conexión a internet e intenta de nuevo.'
         )
       );
     };
@@ -156,11 +169,11 @@ async function fetchConTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS
   } catch (error) {
     if (error?.name === 'AbortError') {
       throw new Error(
-        'La conexión tardó demasiado. Verifica tu red Wi-Fi e intenta de nuevo.'
+        'El servidor tardó demasiado en responder. Verifica tu conexión a internet e intenta de nuevo.'
       );
     }
     throw new Error(
-      'No pudimos conectar con el servidor. Verifica que tu teléfono esté en la misma red Wi-Fi.'
+      'No pudimos conectar con el servidor. Verifica tu conexión a internet e intenta de nuevo.'
     );
   } finally {
     clearTimeout(timer);

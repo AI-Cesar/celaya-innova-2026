@@ -8,7 +8,11 @@ import ServerConfigModal from './src/components/ServerConfigModal';
 import SplashView from './src/components/SplashView';
 import ReportarScreen from './src/screens/ReportarScreen';
 import MisReportesScreen from './src/screens/MisReportesScreen';
-import { setApiBaseUrl } from './src/services/api';
+import {
+  DEFAULT_API_BASE_URL,
+  esIpLocal,
+  setApiBaseUrl,
+} from './src/services/api';
 import {
   cargarApiBaseUrl,
   cargarContacto,
@@ -28,6 +32,9 @@ function MainApp() {
   useEffect(() => {
     let activo = true;
 
+    // Despierta silenciosamente el servidor de Render en segundo plano al abrir la app
+    fetch(`${DEFAULT_API_BASE_URL}/health`).catch(() => {});
+
     async function hidratarDatos() {
       const inicio = Date.now();
       const [reportesGuardados, contactoGuardado, apiUrlGuardada] =
@@ -39,8 +46,10 @@ function MainApp() {
 
       if (!activo) return;
 
-      if (apiUrlGuardada) {
+      if (apiUrlGuardada && !esIpLocal(apiUrlGuardada)) {
         setApiBaseUrl(apiUrlGuardada);
+      } else {
+        setApiBaseUrl(DEFAULT_API_BASE_URL);
       }
       setReportes(reportesGuardados);
       setContacto(contactoGuardado);

@@ -15,11 +15,20 @@ export const EMPTY_CONTACT = {
 
 /**
  * Carga una dirección personalizada del servidor si fue configurada en el dispositivo.
+ * Ignora y limpia cualquier IP local vieja (192.168.x.x, localhost, etc.) para usar producción.
  */
 export async function cargarApiBaseUrl() {
   try {
     const saved = await AsyncStorage.getItem(STORAGE_KEYS.API_URL);
-    return saved ? saved.trim() : null;
+    const limpia = saved ? saved.trim() : '';
+    if (!limpia) return null;
+    if (
+      /(^|\/\/)(192\.168\.|10\.|127\.0\.0\.1|localhost)/i.test(limpia)
+    ) {
+      await AsyncStorage.removeItem(STORAGE_KEYS.API_URL);
+      return null;
+    }
+    return limpia;
   } catch (error) {
     console.warn('Error cargando URL del servidor:', error);
     return null;

@@ -90,7 +90,7 @@ export default function ServerConfigModal({ visible, onClose }) {
           </View>
 
           <Text style={styles.helper}>
-            Cambia la IP local si tu computadora cambió de red Wi-Fi.
+            Servidor de producción configurado por defecto. Modifícalo solo para pruebas técnicas.
           </Text>
 
           <Text style={styles.label}>Dirección del servidor</Text>

@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Usuario — Celaya Innova: Reporte Ciudadano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Paleta Oficial PANTONE — Gobierno Municipal de Celaya 2024–2027
+       Fuente exacta: mobile/src/theme/colors.js
+       ========================================================================= */
+    :root {
+      --primary: #9B2247;         /* PANTONE 7420 C */
+      --primary-dark: #611232;    /* PANTONE 7421 C */
+      --primary-deep: #480C24;    /* Vino oscuro */
+      --primary-soft: #FDF4F6;    /* Fondo sutil guinda */
+      --primary-tint: #F7F1F3;    /* Tarjeta destacada suave */
+
+      --gold: #A57F2C;            /* PANTONE 1255 C */
+      --gold-light: #E6D194;      /* PANTONE 7402 C */
+      --gold-soft: #FFF5E9;       /* Aviso especial dorado suave */
+
+      --success: #1E5B4F;         /* PANTONE 626 C */
+      --success-dark: #002F2A;    /* PANTONE 627 C */
+      --success-soft: #EAF3F0;    /* Fondo suave verde */
+
+      --no-procede-color: #6B2C3E;
+      --no-procede-bg: #F4ECEE;
+      --no-procede-border: #D7BEC5;
+
+      --bg-cream: #FAF7F0;        /* Fondo crema cálido */
+      --surface: #FFFFFF;         /* Superficie tarjeta */
+      --surface-alt: #F5F2EB;     /* Superficie secundaria cálida */
+      --border: #E6E1D5;          /* Borde sutil */
+      --border-strong: #D5CEC0;   /* Borde acentuado */
+
+      --text-primary: #161A1D;    /* PANTONE Neutral Black C */
+      --text-secondary: #57585A;  /* Texto secundario */
+      --text-muted: #98989A;      /* PANTONE Cool Gray 7 C */
+
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: #ECE8DF;
+      font-size: 10.6pt;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra flotante de impresión solo en pantalla */
+    .print-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: 0 8px 24px rgba(22, 26, 29, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .print-toolbar span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .print-btn {
+      appearance: none;
+      border: none;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .print-btn:hover {
+      background: var(--primary);
+    }
+
+    .document-shell {
+      max-width: 215.9mm;
+      margin: 24px auto 48px;
+      background: var(--surface);
+      box-shadow: 0 12px 42px rgba(22, 26, 29, 0.12);
+    }
+
+    /* ==================== PORTADA FORMAL CIUDADANA ==================== */
+    .cover-page {
+      min-height: 279mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover-top-band {
+      height: 12mm;
+      background: var(--primary-dark);
+    }
+    .cover-gold-bar {
+      height: 2.2mm;
+      background: var(--gold);
+    }
+
+    .cover-body {
+      flex: 1;
+      padding: 18mm 20mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10mm;
+      border-bottom: 1.5px solid var(--gold-light);
+    }
+
+    .cover-logo {
+      width: 225px;
+      height: auto;
+      display: block;
+    }
+
+    .cover-doc-badge {
+      text-align: right;
+    }
+    .cover-doc-badge .kicker {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cover-doc-badge .edition {
+      font-size: 9pt;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .cover-hero {
+      margin: 12mm 0 8mm;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      background: var(--success-soft);
+      color: var(--success-dark);
+      border: 1px solid #B5D7CD;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 32pt;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 13.8pt;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 92%;
+    }
+
+    .cover-rule {
+      width: 72px;
+      height: 3.5px;
+      background: var(--gold);
+      border-radius: 99px;
+      margin: 22px 0;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 10mm;
+    }
+
+    .pillar-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .pillar-card .p-num {
+      font-family: var(--font-display);
+      font-size: 15pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .pillar-card .p-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+    .pillar-card .p-desc {
+      font-size: 8.4pt;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.38;
+    }
+
+    .ficha-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ficha-header {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ficha-header span:last-child {
+      color: var(--gold-light);
+    }
+    .ficha-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ficha-table th,
+    .ficha-table td {
+      padding: 8.5px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 9.5pt;
+      text-align: left;
+    }
+    .ficha-table tr:last-child th,
+    .ficha-table tr:last-child td {
+      border-bottom: none;
+    }
+    .ficha-table th {
+      width: 32%;
+      background: var(--bg-cream);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .cover-footer {
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border);
+      padding: 12px 20mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: var(--text-secondary);
+    }
+    .cover-footer strong {
+      color: var(--primary-dark);
+      letter-spacing: 0.4px;
+    }
+
+    /* ==================== PÁGINAS INTERIORES ==================== */
+    .toc-page {
+      padding: 14mm 18mm 18mm;
+      page-break-after: always;
+      break-after: page;
+    }
+    .content-page {
+      padding: 14mm 18mm 18mm;
+    }
+
+    .running-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .running-banner .rb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .running-banner .rb-logo {
+      height: 24px;
+      width: auto;
+    }
+    .running-banner .rb-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+    }
+    .running-banner .rb-right {
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Tabla de contenidos */
+    .toc-lead {
+      color: var(--text-secondary);
+      font-size: 9.8pt;
+      margin-bottom: 18px;
+    }
+    .toc-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .toc-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 6px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .toc-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12pt;
+      color: var(--primary);
+      min-width: 28px;
+    }
+    .toc-name {
+      font-weight: 700;
+      font-size: 10.6pt;
+      color: var(--primary-dark);
+    }
+    .toc-desc {
+      font-size: 8.8pt;
+      color: var(--text-secondary);
+      margin-left: auto;
+      text-align: right;
+      max-width: 46%;
+    }
+
+    /* Secciones y encabezados */
+    .section {
+      margin-bottom: 24px;
+    }
+    .section-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .section-kicker {
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 17.5pt;
+      line-height: 1.2;
+      color: var(--primary-dark);
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h2 .sec-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 12pt;
+      color: var(--primary-dark);
+      margin: 15px 0 7px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 9px;
+      color: var(--text-primary);
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 20px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    li strong {
+      color: var(--primary-dark);
+    }
+
+    /* Tarjetas de categorías ciudadanas */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin: 12px 0 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .cat-card.aseo { border-top-color: var(--gold); }
+    .cat-card.parques { border-top-color: var(--success); }
+    .cat-badge {
+      display: inline-block;
+      font-size: 7.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .cat-card.aseo .cat-badge {
+      background: var(--gold-soft);
+      color: #7A5B18;
+    }
+    .cat-card.parques .cat-badge {
+      background: var(--success-soft);
+      color: var(--success-dark);
+    }
+    .cat-card h4 {
+      font-family: var(--font-display);
+      font-size: 11pt;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .cat-card ul {
+      margin: 0 0 0 15px;
+      font-size: 8.7pt;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .cat-card li {
+      margin-bottom: 3px;
+    }
+
+    /* Callouts amigables */
+    .callout {
+      border-radius: 11px;
+      padding: 12px 15px;
+      margin: 12px 0 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout-gold {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-left: 4px solid var(--gold);
+    }
+    .callout-wine {
+      background: var(--primary-tint);
+      border: 1px solid #E5CAD3;
+      border-left: 4px solid var(--primary);
+    }
+    .callout-success {
+      background: var(--success-soft);
+      border: 1px solid #B5D7CD;
+      border-left: 4px solid var(--success);
+    }
+    .callout-title {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .callout-gold .callout-title { color: #7A5B18; }
+    .callout-wine .callout-title { color: var(--primary-dark); }
+    .callout-success .callout-title { color: var(--success-dark); }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* Tarjetas de paso numerado (replica el estilo visual de ReportarScreen.js) */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 14px;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 11.5pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      flex: 1;
+    }
+    .step-tag {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .ui-btn-ref {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #E5CAD3;
+      border-radius: 6px;
+      padding: 0.5px 6px;
+      font-size: 9.2pt;
+      font-weight: 700;
+    }
+
+    .folio-sample {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 9.2pt;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #E7B9C6;
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+
+    /* Marco limpio y uniforme para capturas reales de la app (720x1501 -> relación 1:2.085) */
+    .shot-gallery {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+      margin: 10px 0 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .shot-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 158px;
+      flex-shrink: 0;
+      margin: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .shot-frame {
+      width: 156px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: 0 4px 12px rgba(22, 26, 29, 0.10);
+    }
+    .shot-frame img {
+      display: block;
+      width: 144px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid #EEEAE2;
+    }
+    .shot-caption {
+      margin-top: 5px;
+      font-size: 7.7pt;
+      line-height: 1.32;
+      color: var(--text-secondary);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Distribución horizontal para pasos y FAQ con captura lateral */
+    .step-split {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .step-split-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .step-split-body ul {
+      margin-bottom: 0;
+    }
+
+    /* Línea de tiempo visual de estados (espejo fiel de SiacStatusBar.js) */
+    .status-showcase {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin: 9px 0 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 10px;
+    }
+    .tl-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 28%;
+      text-align: center;
+    }
+    .tl-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 13px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 9.5pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+    .tl-line {
+      flex: 1;
+      height: 3px;
+      background: var(--border-strong);
+      margin-bottom: 20px;
+      border-radius: 2px;
+    }
+    .tl-label {
+      font-size: 9pt;
+      font-weight: 800;
+    }
+    .tl-sub {
+      font-size: 7.8pt;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .status-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 8.2pt;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .st-1 { background: var(--primary-soft); color: var(--primary); border: 1px solid #E7B9C6; }
+    .st-2 { background: var(--gold-soft); color: #7A5B18; border: 1px solid var(--gold-light); }
+    .st-3 { background: var(--success-soft); color: var(--success); border: 1px solid #B5D7CD; }
+    .st-4 { background: var(--no-procede-bg); color: var(--no-procede-color); border: 1px solid var(--no-procede-border); }
+    .status-card p {
+      font-size: 8.7pt;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Permisos en rejilla */
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .perm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .perm-card h4 {
+      font-family: var(--font-display);
+      font-size: 10pt;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .perm-card p {
+      font-size: 8.6pt;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Preguntas frecuentes */
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-dark);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .faq-q {
+      font-family: var(--font-display);
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .faq-a {
+      font-size: 9pt;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .faq-a + .faq-a {
+      margin-top: 4px;
+    }
+
+    /* Pie de documento */
+    .doc-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1.5px solid var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.2pt;
+      color: var(--text-secondary);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* ==================== REGLAS DE IMPRESIÓN (@media print) ==================== */
+    @page {
+      size: letter;
+      margin: 14mm 14mm 16mm 14mm;
+      @bottom-left {
+        content: "Manual de Usuario · Celaya Innova — Reporte Ciudadano";
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        font-size: 7.5pt;
+        color: #57585A;
+      }
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        font-size: 7.5pt;
+        font-weight: 700;
+        color: #611232;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 9.9pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .document-shell {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+      }
+      .cover-page {
+        min-height: 278mm;
+        height: 278mm;
+      }
+      .toc-page,
+      .content-page {
+        padding: 0;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      .step-card,
+      .shot-gallery,
+      .shot-figure,
+      .callout,
+      .category-grid,
+      .perm-grid,
+      .status-showcase,
+      .status-card,
+      .faq-item {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logotipo Oficial de Celaya (mobile/assets/logo-celaya.svg) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="logo-celaya-oficial" viewBox="0 0 789.6 235.2">
+      <g>
+        <path fill="#A02241" d="M402.2,156.6c-6.9,3-14.9,4.6-23.5,4.6-15.5,0-29-5.4-38.7-14.6-9.6-9.1-15.3-22-15.3-37s5.7-27.8,15.3-37c9.7-9.2,23.2-14.6,38.8-14.6s16.4,1.6,23.4,4.5c7,3,12.9,7.4,17.7,13.2l.5.7-15.9,14.6-.6-.7c-3.2-3.7-6.9-6.5-10.9-8.4-4-1.9-8.4-2.8-13.1-2.8-8.9,0-16.6,3.1-22,8.5-5.4,5.4-8.5,13-8.5,22s3.1,16.6,8.5,22c5.4,5.4,13,8.5,22,8.5s9.1-.9,13.1-2.8c4-1.9,7.6-4.7,10.8-8.5l.6-.7,15.9,14.6-.5.7c-4.7,5.8-10.7,10.3-17.7,13.3h0ZM490.9,92.4c6.9,6.9,11.1,16.7,11.1,28.8s-.1,2.8-.3,4.3c0,.5,0,1-.1,1.7v.8h-56.7c1.1,4,3.4,7.2,6.7,9.5,3.5,2.5,8.2,3.8,13.7,3.8s7.2-.6,10.2-1.7c3-1.2,5.6-2.9,8.1-5.3l.7-.6,12.8,13.9-.5.6c-3.6,4.1-8.1,7.3-13.5,9.4-5.3,2.1-11.4,3.1-18.3,3.1-13.1,0-24-4.1-31.6-11-7.9-7.1-12.3-17.1-12.3-28.7s4.4-21.4,11.7-28.4c7.3-7.1,17.7-11.3,29.4-11.3s21.8,4,29,11.2h0ZM473.7,103.6c-3-2.6-7.1-4-11.7-4s-8.8,1.4-11.9,4c-2.8,2.4-4.8,5.7-5.7,9.9h35c-.9-4.1-2.9-7.5-5.7-9.9h0ZM534.5,159.5h-22.7V53.8h23.6v105.7h-.9ZM564.1,83.7c5.7-1.6,12-2.4,18.1-2.4,11.9,0,21.3,2.8,27.7,8.7,6.2,5.7,9.5,14.2,9.5,25.6v43.9h-22.2v-7.4c-2,2.4-4.5,4.4-7.6,5.8-4,1.8-8.8,2.7-14.5,2.7-8.8,0-15.9-2.4-20.9-6.4-5.3-4.3-8.1-10.3-8.1-17.3s2.7-13.4,8.7-17.5c5.4-3.7,13.4-5.9,24.6-5.9h16.4c-.2-4.1-1.5-7.3-4.1-9.5-2.7-2.3-6.8-3.6-12.4-3.6s-7.9.7-11.5,1.8c-3.6,1.2-7,2.9-9.6,5l-.9.7-8.7-16.9.6-.4c4.2-3,9.3-5.3,14.9-6.8h0ZM572.1,141.8c2,1.4,4.8,2.3,8.5,2.3s6.9-.8,9.6-2.6c2.5-1.6,4.4-3.9,5.6-6.9v-6.6h-14.1c-4.9,0-8.1.9-10,2.3-1.8,1.4-2.5,3.3-2.5,5.6s1.1,4.5,3,5.9h0ZM666.4,132l20.7-49.7h23l-34.6,81.2c-2.5,6.2-5.4,11-8.6,14.6-2.8-1.1-5.8-1.6-8.8-1.6-5.6,0-11.4,1.7-16.1,5-1.2-3.7-6.1-5-9.6-5s-5.3.9-7.5,2.3c-.6-.6-1.4-1.1-2.2-1.5l7.3-14.3.9.8c1.6,1.4,3.5,2.5,5.6,3.3,2,.8,4.1,1.2,6.2,1.2s5-.6,6.8-2c1.8-1.4,3.3-3.6,4.7-6.8v-.4c.1,0-32.9-76.8-32.9-76.8h24.5l20.6,49.7h0ZM724.4,83.7c5.7-1.6,12-2.4,18.1-2.4,11.9,0,21.3,2.8,27.7,8.7,6.2,5.7,9.5,14.2,9.5,25.6v43.9h-22.2v-7.4c-2,2.4-4.5,4.4-7.6,5.8-4,1.8-8.8,2.7-14.5,2.7-8.8,0-15.9-2.4-20.9-6.4-5.3-4.3-8.1-10.3-8.1-17.3s2.7-13.4,8.7-17.5c5.4-3.7,13.4-5.9,24.6-5.9h16.4c-.2-4.1-1.5-7.3-4.1-9.5-2.7-2.3-6.8-3.6-12.4-3.6s-7.9.7-11.5,1.8c-3.6,1.2-7,2.9-9.6,5l-.9.7-8.7-16.9.6-.4c4.2-3,9.3-5.3,14.9-6.8h0ZM732.4,141.8c2,1.4,4.8,2.3,8.5,2.3s6.9-.8,9.6-2.6c2.5-1.6,4.4-3.9,5.6-6.9v-6.6h-14.1c-4.9,0-8.1.9-10,2.3-1.8,1.4-2.5,3.3-2.5,5.6s1.1,4.5,3,5.9h0Z"/>
+        <path fill="#C69D57" d="M341.4,212.9c6.1,0,9.7-2.1,10.5-3.4,1.2-2.1,1.6-4.6,1.5-5.6,0-.7-.5-.9-1.2-.9-1,0-2.9,2.5-8.5,2.5s-5.9-1.1-7-3.9c8.7-.8,20.1-4.6,19.1-13.1-.5-4.3-4.2-7.6-11.3-7.6s-21.2,7.5-19.9,19.7c.9,7.9,8.1,12.3,16.7,12.3h0ZM343.3,187.3c1.1,0,1.8.7,1.9,1.7.4,3.9-4.1,6.2-9,7,.7-5.4,4.3-8.7,7-8.7h0ZM371.7,212.9c8.5,0,15-5.3,14.3-11.8-1-8.5-14-6.7-14.4-10.7-.2-1.5,1.3-2.5,3.1-2.5,4.1,0,6.1,3.5,6.9,3.5,1.6,0,5.1-4.3,4.9-5.9-.2-1.9-3.5-4.7-11.9-4.7s-15.1,4.8-14.4,10.6c1.1,9.7,14.1,8.5,14.5,12.1.1,1.3-1,2.2-3.1,2.2-4.7,0-7.1-4.2-8.1-4.2-1.8,0-5.8,3.8-5.5,5.8.2,1.8,5.6,5.5,13.8,5.5h0ZM404.1,206.9c.4,3.6,3,6,7.3,6s7.3-3.3,7.1-4.9c0-.6-.3-.9-1.2-.9s-2.3-.1-2.5-2c0-.4,0-1.4.4-5.2l3.2-29.5c.1-1.1-1.3-1.7-5.3-1.7s-5.7.8-5.8,1.9l-2.9,27c-.6,5.1-.6,7.5-.4,9.3h0ZM455.5,186.5c.3-2.5-4.9-5.7-11.6-5.7-11.5,0-23,8.5-21.6,20.8.8,7.6,6.5,11.3,12,11.3s6.2-1.4,9.1-4c1.4,2,3.7,4,5.8,4s7.7-4.9,7.5-6.7c-.1-1.2-2.2-1.1-2.5-3.6,0-.8,0-3.7.3-6.4l1-9.7h0ZM444.2,189.6l-1.2,11.8c-.2,2.2-2.1,4.2-4.6,4.2s-3.9-1.1-4.4-4.9c-.8-7.2,3.4-12.8,8-12.8s2.2.7,2.1,1.6h0ZM490.2,212.9c6.1,0,9.7-2.1,10.5-3.4,1.2-2.1,1.6-4.6,1.5-5.6,0-.7-.5-.9-1.2-.9-1,0-2.9,2.5-8.5,2.5s-5.9-1.1-7-3.9c8.7-.8,20.1-4.6,19.1-13.1-.5-4.3-4.2-7.6-11.3-7.6s-21.2,7.5-19.9,19.7c.9,7.9,8.1,12.3,16.7,12.3h0ZM492.1,187.3c1.1,0,1.8.7,1.9,1.7.4,3.9-4.1,6.2-9,7,.7-5.4,4.3-8.7,7-8.7h0ZM520.5,212.9c8.5,0,15-5.3,14.3-11.8-1-8.5-14-6.7-14.4-10.7-.2-1.5,1.3-2.5,3.1-2.5,4.1,0,6.1,3.5,6.9,3.5,1.6,0,5.1-4.3,4.9-5.9-.2-1.9-3.5-4.7-11.9-4.7s-15.1,4.8-14.4,10.6c1.1,9.7,14.1,8.5,14.5,12.1.1,1.3-1,2.2-3.1,2.2-4.7,0-7.1-4.2-8.1-4.2-1.8,0-5.8,3.8-5.5,5.8.2,1.8,5.6,5.5,13.8,5.5h0ZM541,190.4l-3.4,34.9c-.1,1.2.6,1.9,5.3,1.9s5.6-.7,5.7-1.9l1.3-12.9c1.3.4,2.6.5,4.2.5,10.2,0,20.5-8.4,19.1-21.2-.8-7.1-5.2-10.8-10.4-10.8s-7.5,1.5-10.6,4.4c-.8-2.5-2.3-4.4-4.4-4.4s-8.3,2.9-8.1,4.5c0,.6,1.2,1.7,1.4,3.7,0,.4,0,.8,0,1.4h0ZM551.8,192.4c.2-1.6,3.1-4.3,5.5-4.3s3.7,1.3,4,4.4c.8,7.6-2.3,13.3-6.4,13.3s-4-1-4.1-2.4c0-.7.2-2.4.4-4.4l.7-6.5h0ZM593,212.9c6.1,0,9.7-2.1,10.5-3.4,1.2-2.1,1.6-4.6,1.5-5.6,0-.7-.5-.9-1.2-.9-1,0-2.9,2.5-8.5,2.5s-5.9-1.1-7-3.9c8.7-.8,20.1-4.6,19.1-13.1-.5-4.3-4.2-7.6-11.3-7.6s-21.2,7.5-19.9,19.7c.9,7.9,8.1,12.3,16.7,12.3h0ZM594.9,187.3c1.1,0,1.8.7,1.9,1.7.4,3.9-4.1,6.2-9,7,.7-5.4,4.3-8.7,7-8.7h0ZM628.6,188.9c2.5,0,3.3,1.5,4.2,1.5,1.7,0,5.4-5.8,5.2-7.4-.1-1-2.6-2.2-5.5-2.2s-5.9,1.5-8.6,4.8c-.7-2.8-2.2-4.8-4.5-4.8s-8.2,2.9-8,4.5c0,.6,1.2,1.7,1.4,3.7,0,.4,0,.8,0,1.4l-2.1,20c-.1,1.2.6,1.9,5.2,1.9s5.5-.7,5.7-1.9l1.8-16.4c.2-2.3,2.8-5.1,5.3-5.1h0ZM669.7,186.5c.3-2.5-4.9-5.7-11.6-5.7-11.5,0-23,8.5-21.6,20.8.8,7.6,6.5,11.3,12,11.3s6.2-1.4,9.1-4c1.4,2,3.7,4,5.8,4s7.7-4.9,7.5-6.7c-.1-1.2-2.2-1.1-2.5-3.6,0-.8,0-3.7.3-6.4l1-9.7h0ZM658.4,189.6l-1.2,11.8c-.2,2.2-2.1,4.2-4.5,4.2s-3.9-1.1-4.4-4.9c-.8-7.2,3.4-12.8,8-12.8s2.2.7,2.1,1.6h0ZM677.6,189c0,.4,0,.8,0,1.4l-2,20c-.1,1.2.6,1.9,5.2,1.9s5.7-.7,5.8-1.9l1.8-18c.2-1.7,3.5-4.5,6.2-4.5s2.5,1.1,2.7,2.8c.4,3.3-1.8,12.9-1.4,16.3.4,3.6,3.1,6,7.6,6s7.3-3.3,7.1-4.9c0-.6-.3-.9-1.2-.9s-2.3-.1-2.5-2c-.3-2.8,2.1-13.3,1.6-17.9-.4-3.8-3.7-6.4-9-6.4s-7.6,1.5-10.7,4.2c-.8-2.5-2.2-4.2-4.3-4.2s-8.3,2.9-8.1,4.5c0,.6,1.2,1.7,1.4,3.7h0ZM728.8,188.5h1.6l-14.8,13.9c-2.6,2.4-3.1,3.4-2.5,8.5.1,1,.7,1.3,1.3,1.3h24c3.1,0,4-5.6,3.8-7.7,0-.7-.5-1-1-1s-7.5,1.7-14.3,1.7h-1.2l15.2-14.2c2.4-2.2,2.8-3.2,2.3-8.3-.1-1-.8-1.3-1.4-1.3h-23.4c-2.2,0-3.7,3.8-3.3,7.5,0,.7.4,1,1,1,.8,0,6.6-1.5,12.8-1.5h0ZM779.9,186.5c.3-2.5-4.9-5.7-11.6-5.7-11.5,0-23,8.5-21.6,20.8.8,7.6,6.5,11.3,12,11.3s6.2-1.4,9.1-4c1.4,2,3.7,4,5.8,4s7.7-4.9,7.5-6.7c-.1-1.2-2.2-1.1-2.5-3.6,0-.8,0-3.7.3-6.4l1-9.7h0ZM768.5,189.6l-1.2,11.8c-.2,2.2-2.1,4.2-4.6,4.2s-3.9-1.1-4.4-4.9c-.8-7.2,3.4-12.8,8-12.8s2.2.7,2.1,1.6h0Z"/>
+        <path fill="#A02241" d="M558.4,69.1c-.8.5-1.7.6-2.6.6-2.6,0-4.5-1.8-4.5-4.4s1.9-4.4,4.5-4.4,2.5.4,3.4,1.4l1.5-1.4c-1.2-1.3-2.9-2-5-2-3.9,0-6.7,2.7-6.7,6.4s2.8,6.4,6.7,6.4,3.6-.5,4.9-1.6v-5h-2.2v3.9h0ZM571.3,71.8c3.9,0,6.7-2.7,6.7-6.4s-2.8-6.4-6.7-6.4-6.7,2.7-6.7,6.4,2.8,6.4,6.7,6.4h0ZM571.3,69.7c-2.5,0-4.4-1.8-4.4-4.4s1.9-4.4,4.4-4.4,4.4,1.8,4.4,4.4-1.9,4.4-4.4,4.4h0ZM591.2,65.1c1-.5,1.6-1.5,1.6-2.7,0-2-1.6-3.2-4.6-3.2h-5.8v12.4h6.2c3.2,0,4.9-1.2,4.9-3.4s-.9-2.7-2.2-3.1h0ZM588,61c1.6,0,2.5.6,2.5,1.7s-.9,1.7-2.5,1.7h-3.3v-3.4h3.3ZM588.4,69.8h-3.7v-3.6h3.7c1.7,0,2.7.6,2.7,1.8s-.9,1.8-2.7,1.8h0ZM597.9,71.6h2.3v-12.4h-2.3v12.4h0ZM607.8,69.7v-3.4h6v-1.9h-6v-3.2h6.8v-1.9h-9.1v12.4h9.3v-1.9h-7ZM629.9,71.6l-2.9-4.1c1.7-.7,2.6-2,2.6-3.9,0-2.8-2-4.4-5.3-4.4h-5.1v12.4h2.3v-3.6h2.8c.2,0,.3,0,.5,0l2.5,3.6h2.5ZM627.4,63.6c0,1.6-1,2.5-3.1,2.5h-2.7v-5h2.7c2,0,3.1.9,3.1,2.5h0ZM643,59.1v8.4l-6.9-8.4h-1.9v12.4h2.3v-8.4l6.9,8.4h1.9v-12.4h-2.3ZM656.3,71.8c3.9,0,6.7-2.7,6.7-6.4s-2.8-6.4-6.7-6.4-6.7,2.7-6.7,6.4,2.8,6.4,6.7,6.4h0ZM656.3,69.7c-2.5,0-4.4-1.8-4.4-4.4s1.9-4.4,4.4-4.4,4.4,1.8,4.4,4.4-1.9,4.4-4.4,4.4h0ZM674.6,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM688.9,71.8c3,0,5.2-2.3,5.2-6.4s-2.2-6.4-5.2-6.4-5.2,2.3-5.2,6.4,2.2,6.4,5.2,6.4h0ZM688.9,69.8c-1.7,0-2.9-1.4-2.9-4.4s1.2-4.4,2.9-4.4,2.9,1.4,2.9,4.4-1.2,4.4-2.9,4.4h0ZM700.6,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM720.6,66.8h-2.2v-2.5h-2.2v2.5h-4.1l5.8-7.7h-2.5l-6.1,8v1.6h6.8v2.8h2.2v-2.8h2.2v-2h0ZM723.8,67.6h4.9v-1.8h-4.9v1.8h0ZM735.3,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM749.6,71.8c3,0,5.2-2.3,5.2-6.4s-2.2-6.4-5.2-6.4-5.2,2.3-5.2,6.4,2.2,6.4,5.2,6.4h0ZM749.6,69.8c-1.7,0-2.9-1.4-2.9-4.4s1.2-4.4,2.9-4.4,2.9,1.4,2.9,4.4-1.2,4.4-2.9,4.4h0ZM761.3,69.6l3.3-3.2c1.7-1.6,2.1-2.7,2.1-3.9,0-2.2-1.7-3.6-4.4-3.6s-3.8.8-4.7,2.1l1.6,1.2c.7-.9,1.7-1.3,2.9-1.3s2.3.7,2.3,1.8-.2,1.4-1.4,2.6l-4.9,4.7v1.5h9.2v-2h-5.9ZM770.1,59.1v4.1h2.2v-2.1h4.9l-4.7,10.5h2.5l4.8-10.9v-1.5h-9.7Z"/>
+      </g>
+      <g>
+        <path fill="#C69D57" d="M210.5,213.1c10.2,3.2,20.8,5.2,31.3,6.1l-4.1,10.5c-13.4-1.4-26.8-4.4-39.7-9.4-8.7-3.4-17.3-7.6-25.4-12.9-41.5-11-77-40-80.9-97.7-.6-9.2,1.8-29.1-2.7-34.7-3.9-4.9-11.7-8.4-26.2-10.2l-4.2-.5-3.1-7.1,4.7-3.1c6.2-4.1,12-7.5,17.5-10.1,5.4-2.7,10.5-4.7,15.3-6.1,4.9-1.4,9.5-2.1,13.8-2.2,4.3,0,8.4.5,12.3,1.6,3.7,1.1,7.1,2.7,10.4,4.8,3.3,2.1,6.3,4.6,9.3,7.7,2.6,2.6,5.1,5.6,7.5,8.9,2.4,3.2,4.7,6.7,7,10.4.7-.6,1.5-1.1,2.2-1.6.9-.6,1.8-1.2,2.7-1.7,1.3-.8,2.7-1.5,4.1-2.1,1.4-.7,2.9-1.3,4.4-1.8,1.7-.6,3.5-1.2,5.2-1.6,1.8-.4,3.6-.8,5.4-1.1,1.8-.3,3.7-.5,5.6-.6,1.8-.1,3.7-.2,5.5-.2h129c-4.4,11.9-8.7,24-15.1,35-1.6,2.7-3.3,5.3-5.1,7.7-1.8,2.5-3.6,4.8-5.6,7-1.9,2.2-3.9,4.3-6,6.3-2.1,1.9-4.2,3.8-6.4,5.4-2.2,1.6-4.4,3.2-6.7,4.5-3.6,2.1-7.4,3.9-11.2,5.3-3.9,1.5-8,2.6-12,3.3-4.2.8-8.4,1.2-12.7,1.4-4.4.1-8.9,0-13.3-.6-4.2-.5-8.3-1.3-12.4-2.3-4.3-1-8.5-2.3-12.7-3.9-3.5-1.3-6.9-2.7-10.2-4.2-3.2-1.5-6.3-3.1-9.4-4.8v.5c.1.4.2.8.3,1.2.1.6.3,1.2.4,1.8.1.6.3,1.1.4,1.6.5,1.7,1.1,3.3,1.7,4.8.7,1.5,1.4,3,2.2,4.3.7,1.3,1.5,2.4,2.4,3.5.9,1.1,1.8,2.2,2.7,3.1.9.9,1.8,1.7,2.8,2.5,1,.8,2,1.5,3.1,2.2,1,.6,2,1.2,3,1.7,1.1.5,2.2,1,3.3,1.4,5.4,2,12.1,2.9,18.9,2.9h64.8c-1.6,4.2-3.2,8.4-4.8,12-12.4,29.4-30.9,44.5-53,49.4-5.4,1.2-10.7,1.8-16.2,1.8h0Z"/>
+        <path fill="#A02241" d="M243.2,188.7c8.8-6.4,16.4-15.5,22.2-27.1-15.4,0-31.3.4-46.6-.1-4.6-.2-9.3-.5-13.8-1.4-2.9-.5-5.6-1.3-8.2-2.3-1.4-.5-2.9-1.2-4.3-1.9-1.3-.7-2.7-1.4-4-2.2-1.4-.9-2.8-1.9-4.2-2.9-1.3-1-2.6-2.1-3.8-3.4-1.3-1.3-2.5-2.7-3.7-4.2-1.1-1.4-2.2-3-3.2-4.7-1-1.7-2-3.6-2.8-5.6-.8-1.9-1.6-4-2.2-6.1-.2-.7-.4-1.4-.6-2.2-.2-.7-.3-1.5-.5-2.3-1.3-6.7-1.6-13.5-.7-20,.9-6.4,2.9-12.6,6.1-18.3,1.4-2.6,3-5.1,4.9-7.5,1.6-2.2,3.4-4.3,5.3-6.3-.5,0-1,0-1.5.1-.8,0-1.6.2-2.4.3-1.5.2-2.9.5-4.4.9-1.4.4-2.8.8-4.2,1.3-1.3.5-2.7,1-4,1.7-1.3.6-2.5,1.3-3.8,2.1-1.2.8-2.4,1.6-3.6,2.6-1.1.9-2.3,1.9-3.3,3-1.1,1.1-2.2,2.3-3.2,3.4-1,1.2-2,2.4-3,3.5-1,1.2-1.9,2.4-2.7,3.6-.9,1.2-1.7,2.5-2.4,3.7-2.1,3.5-3.9,7-5.3,10.5-1.5,3.7-2.6,7.4-3.3,11.1-.8,3.8-1.2,7.6-1.2,11.4,0,3.9.2,7.7.9,11.5,1.8,10.5,6,20.3,12,28.9,1.2,1.8,2.5,3.5,3.9,5.1,19.5-3.4,35.4-3.8,50-1.4,14.4,2.4,27.5,7.5,41.6,15.1h0Z"/>
+        <path fill="#A02241" d="M179,100c18.3,3.1,35.7,1.5,49.4-4.5,11.9-5.2,21.1-13.8,25.7-25.5h-53.2c-1.1.8-2.2,1.7-3.3,2.6-3,2.4-5.7,5.1-8.1,8-2.5,2.9-4.6,6-6.3,9.1-1.5,2.6-2.6,5.3-3.5,7.9-.3.8-.5,1.6-.7,2.4h0Z"/>
+        <path fill="#A02241" d="M265.6,70c-5,16.6-16.9,28.6-32.8,35.5-11.8,5.1-25.7,7.5-40.6,6.8,2.5,1.2,5.1,2.3,7.8,3.3,4.1,1.6,8.3,2.9,12.5,4,4,1,8.1,1.8,12.2,2.3,3.8.5,7.7.6,11.5.5,3.7-.1,7.3-.5,10.9-1.2,3.4-.6,6.8-1.6,10.1-2.8,3.2-1.2,6.4-2.7,9.4-4.5,2-1.2,3.9-2.4,5.7-3.8,1.9-1.4,3.7-2.9,5.4-4.6,1.8-1.7,3.5-3.5,5.2-5.4,1.7-1.9,3.3-4,4.9-6.2,1.4-2,2.8-4.1,4.2-6.3,1.3-2.2,2.6-4.5,3.9-6.8,1-1.9,1.9-3.7,2.8-5.6.8-1.8,1.6-3.6,2.3-5.4h-35.4Z"/>
+        <path fill="#A02241" d="M103.8,109.1c2.2,32.7,16.1,54.9,35.7,69.3-3.9-5.4-7.1-10.8-9.8-17-2.6-5.9-4.4-12.2-5.5-18.6-.8-4.5-1.1-9-1-13.6,0-4.5.5-9,1.4-13.5.9-4.4,2.2-8.7,3.9-13,1.7-4.2,3.8-8.3,6.3-12.4.8-1.3,1.7-2.6,2.5-3.9.9-1.3,1.8-2.5,2.8-3.8.8-1,1.5-1.9,2.3-2.9.8-.9,1.5-1.8,2.3-2.6-2.2-3.7-4.4-7.1-6.6-10.2-2.2-3.1-4.5-5.9-6.8-8.4-2.4-2.5-4.9-4.7-7.4-6.4-2.5-1.7-5.2-3-8-3.8-2.6-.8-5.4-1.2-8.4-1.1-3,0-6.2.5-9.7,1.4-2.8.7-5.8,1.7-9,3-2.9,1.2-6,2.7-9.2,4.4,6.4,1.8,11.3,4.1,14.9,6.8,3.8,2.9,6,6.2,7.6,10,3.5,10,.9,24.8,1.7,36.2h0Z"/>
+        <path fill="#A02241" d="M171.6,192.4c21.3,9.8,42.6,10.7,60.5,2.8-10.8-5.3-21.1-9-32.2-10.8-11.5-1.9-24-1.9-38.8.2.5.5,1,.9,1.5,1.4,2.9,2.4,5.9,4.6,9.1,6.5h0Z"/>
+        <path fill="#007435" d="M29.8,8.5c0,.7,0,1.4,0,2,0,.6,0,1.3,0,2,0,1,0,1.9.1,2.9,0,1,.1,1.9.2,2.9,0,.6.1,1.3.2,1.9v1c.1,0,.9-6.6.9-6.6,5.5-3.2,11-6.3,16.5-9.5-.8,6.3-1.6,12.5-2.3,18.8l-13.1,7.5c.2,1,.5,1.9.7,2.8.3,1,.6,2,.9,3.1.3,1,.7,2.1,1.1,3.1.4,1,.8,2.1,1.2,3.1.4.9.7,1.8,1.1,2.6.4.9.8,1.7,1.2,2.6.3.7.7,1.4,1,2.1l.4.7.2-11,.3-.2c3.1-2.3,6.3-4.6,9.4-6.8l5.7-4.1v6.7c-.2,4-.2,8.1-.3,12.1v.2s-12.1,8.8-12.1,8.8c.8,1.3,1.6,2.5,2.4,3.7.9,1.3,1.8,2.6,2.8,3.9,1,1.3,2,2.6,3.1,3.8,1.1,1.3,2.2,2.5,3.3,3.6,1.2,1.2,2.3,2.4,3.6,3.6,1.2,1.2,2.5,2.3,3.8,3.4,1.2,1,2.3,1.9,3.5,2.8,1.2.9,2.4,1.8,3.7,2.6l.4.3-3.5,3.3-.3-.2c-.8-.6-1.6-1.1-2.4-1.7-.8-.6-1.6-1.2-2.4-1.8-.9-.7-1.9-1.5-2.8-2.2-.9-.8-1.8-1.5-2.7-2.3-.9-.8-1.7-1.6-2.6-2.4-.8-.8-1.7-1.6-2.5-2.5-.8-.8-1.6-1.6-2.3-2.5-.7-.8-1.4-1.6-2.1-2.4l-15,3.3c-4.8-4.1-9.6-8.3-14.4-12.4l6-1.3c4.1-.9,8.1-1.8,12.4-2.7h.2s3.4,2.9,3.4,2.9l-.4-.7c-.5-.8-1-1.7-1.5-2.5-.5-.8-1-1.7-1.4-2.5-.4-.8-.9-1.7-1.3-2.5-.4-.8-.8-1.5-1.1-2.3h-15.1c0,0-11.5-15-11.5-15h7.8c3.6,0,7.2,0,10.8,0h.3s3.4,4.5,3.4,4.5l-.2-.6c-.3-1-.6-2-.9-3-.4-1.3-.7-2.6-1-4-.3-1.3-.6-2.7-.8-4-.3-1.7-.6-3.5-.8-5.2-.2-1.7-.4-3.5-.5-5.3-.1-1.4-.2-2.8-.2-4.2,0-1.4,0-2.8,0-4.2v-.4s5.7,0,5.7,0v.4h0Z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Barra de impresión rápida solo en pantalla -->
+  <div class="print-toolbar no-print">
+    <span>Listo para guardar en PDF</span>
+    <button class="print-btn" onclick="window.print()">Imprimir / Guardar PDF (Ctrl + P)</button>
+  </div>
+
+  <div class="document-shell">
+
+    <!-- =====================================================================
+         PORTADA FORMAL CIUDADANA
+         ===================================================================== -->
+    <section class="cover-page">
+      <div>
+        <div class="cover-top-band"></div>
+        <div class="cover-gold-bar"></div>
+      </div>
+
+      <div class="cover-body">
+        <div class="cover-header-row">
+          <svg class="cover-logo" viewBox="0 0 789.6 235.2" role="img" aria-label="Logo Oficial Gobierno Municipal de Celaya 2024–2027">
+            <use href="#logo-celaya-oficial" />
+          </svg>
+          <div class="cover-doc-badge">
+            <div class="kicker">Guía Ciudadana Oficial</div>
+            <div class="edition">Hackathon Celaya Innova 2026</div>
+          </div>
+        </div>
+
+        <div class="cover-hero">
+          <div class="cover-pill">Manual de Usuario · Paso a Paso</div>
+          <h1 class="cover-title">Celaya Innova<br />Reporte Ciudadano</h1>
+          <p class="cover-subtitle">
+            Tu guía práctica para reportar fallas en alumbrado, limpieza urbana, parques y jardines desde tu celular en menos de un minuto, y dar seguimiento en tiempo real a tu número de folio.
+          </p>
+          <div class="cover-rule"></div>
+
+          <div class="cover-pillars">
+            <div class="pillar-card">
+              <div class="p-num">1. Toma foto</div>
+              <div class="p-title">O escribe qué pasa</div>
+              <div class="p-desc">La app reconoce el problema y te ayuda a llenar la dirección con tu ubicación.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="p-num">2. Confirma</div>
+              <div class="p-title">Recibe tu folio oficial</div>
+              <div class="p-desc">Sin crear cuentas ni contraseñas; tus datos de contacto se guardan una sola vez.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="p-num">3. Da seguimiento</div>
+              <div class="p-title">En "Mis Reportes"</div>
+              <div class="p-desc">Revisa el avance de tus reportes o busca cualquier folio manualmente.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ficha-box">
+          <div class="ficha-header">
+            <span>Información de la Guía</span>
+            <span>Versión 1.0.0 · Diciembre 2026</span>
+          </div>
+          <table class="ficha-table">
+            <tbody>
+              <tr>
+                <th>Aplicación</th>
+                <td><strong>Celaya Innova — Reporte Ciudadano</strong></td>
+              </tr>
+              <tr>
+                <th>Dirigido a</th>
+                <td>Ciudadanas y ciudadanos del Municipio de Celaya, Guanajuato</td>
+              </tr>
+              <tr>
+                <th>Servicios cubiertos</th>
+                <td>Alumbrado Público · Aseo Público · Parques y Jardines · Canalización directa a JUMAPA</td>
+              </tr>
+              <tr>
+                <th>Acceso ciudadano</th>
+                <td>Gratuito y sin necesidad de crear usuario ni contraseña</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <strong>GOBIERNO MUNICIPAL DE CELAYA 2024–2027 · CELAYA ES LA ESPERANZA</strong>
+        <span>Entregable Oficial · Manual de Usuario</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TABLA DE CONTENIDOS
+         ===================================================================== -->
+    <section class="toc-page">
+      <div class="running-banner">
+        <div class="rb-left">
+          <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+          <span class="rb-title">Manual de Usuario · Celaya Innova</span>
+        </div>
+        <span class="rb-right">Tabla de Contenidos</span>
+      </div>
+
+      <h2 style="border:none; margin-bottom:4px; padding-bottom:0;">¿Qué encontrarás en este manual?</h2>
+      <p class="toc-lead">
+        Esta guía te acompaña de principio a fin con instrucciones sencillas y capturas reales de cada pantalla de la aplicación.
+      </p>
+
+      <ul class="toc-list">
+        <li class="toc-item">
+          <a class="toc-link" href="#u-sec-1">
+            <span class="toc-num">01</span>
+            <span class="toc-name">Bienvenida y qué puedes reportar</span>
+            <span class="toc-desc">Áreas municipales disponibles, fugas con JUMAPA y avisos especiales</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#u-sec-2">
+            <span class="toc-num">02</span>
+            <span class="toc-name">Instalación en Android (APK) y permisos</span>
+            <span class="toc-desc">Cómo instalar la app y activar ubicación, cámara y galería</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#u-sec-3">
+            <span class="toc-num">03</span>
+            <span class="toc-name">Paso a paso para levantar un reporte</span>
+            <span class="toc-desc">Foto o texto, ubicación, resumen inteligente, contacto y folio oficial</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#u-sec-4">
+            <span class="toc-num">04</span>
+            <span class="toc-name">Seguimiento en "Mis Reportes"</span>
+            <span class="toc-desc">Significado de cada estado, cómo actualizar y búsqueda manual de folios</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link" href="#u-sec-5">
+            <span class="toc-num">05</span>
+            <span class="toc-name">Preguntas frecuentes (FAQ)</span>
+            <span class="toc-desc">Fotos borrosas o inválidas, fugas de agua y protección de tus datos</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="callout callout-success" style="margin-top:26px;">
+        <div class="callout-title">Un canal directo entre tu colonia y el municipio</div>
+        <p>
+          No necesitas saber a qué oficina acudir ni llenar formularios largos: con una fotografía o una breve descripción, <strong>Celaya Innova</strong> dirige tu reporte al área municipal correcta y conserva tu folio en tu celular para que revises su avance cuando quieras.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL
+         ===================================================================== -->
+    <main class="content-page">
+
+      <!-- ==================== SECCIÓN 1: BIENVENIDA ==================== -->
+      <section class="section" id="u-sec-1">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual de Usuario · Bienvenida</span>
+          </div>
+          <span class="rb-right">Sección 01</span>
+        </div>
+
+        <div class="section-kicker">Servicios Municipales a tu Alcance</div>
+        <h2><span class="sec-num">01 ·</span>Bienvenida y qué puedes reportar</h2>
+
+        <p>
+          ¡Bienvenido a <strong>Celaya Innova</strong>! Con esta aplicación puedes avisar al Gobierno Municipal de Celaya sobre problemas en la vía pública de forma rápida, clara y transparente. Al abrirla, verás una pantalla de bienvenida institucional y entrarás directamente a la pestaña <strong>Reportar</strong> sin tener que registrarte.
+        </p>
+
+        <div class="category-grid">
+          <div class="cat-card">
+            <span class="cat-badge">Iluminación</span>
+            <h4>Alumbrado Público</h4>
+            <ul>
+              <li>Una lámpara apagada o toda una cuadra a oscuras.</li>
+              <li>Lámparas encendidas durante el día o parpadeando.</li>
+              <li>Luminarias abiertas, sin cristal o por caer.</li>
+              <li>Cables colgando o postes dañados y ladeados.</li>
+            </ul>
+          </div>
+
+          <div class="cat-card aseo">
+            <span class="cat-badge">Limpieza Urbana</span>
+            <h4>Aseo Público</h4>
+            <ul>
+              <li>Cuando no pasó el camión recolector en tu calle.</li>
+              <li>Basura domiciliaria o acumulada en banquetas.</li>
+              <li>Escombros, muebles viejos o llantas en la esquina.</li>
+              <li>Lotes baldíos sucios o animales muertos en la calle.</li>
+            </ul>
+          </div>
+
+          <div class="cat-card parques">
+            <span class="cat-badge">Áreas Verdes</span>
+            <h4>Parques y Jardines</h4>
+            <ul>
+              <li>Árboles caídos o en riesgo de caerse.</li>
+              <li>Ramas tapando visibilidad, semáforos o lámparas.</li>
+              <li>Mantenimiento de parques y juegos infantiles.</li>
+              <li>Enjambres de abejas en parques o vía pública.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-gold">
+          <div class="callout-title">¿Es una fuga de agua, falta de servicio o drenaje? La app te guía a JUMAPA</div>
+          <p>
+            Si tomas foto o escribes sobre una <strong>fuga de agua potable, falta de agua, baja presión, medidor o coladera tapada</strong>, Celaya Innova lo detecta de inmediato y te muestra un botón directo llamado <span class="ui-btn-ref">Ir a Ventanilla Virtual JUMAPA</span> para abrir el portal oficial de JUMAPA Celaya y atender tu solicitud sin perder tiempo.
+          </p>
+        </div>
+
+        <div class="callout callout-wine">
+          <div class="callout-title">¿Qué ocurre si reportas un problema fuera de estas categorías?</div>
+          <p>
+            Si reportas un problema real en la ciudad que aún no cuenta con envío automático desde la aplicación (por ejemplo, un bache, un semáforo descompuesto o temas de tránsito), la app lo identifica y te avisa claramente para evitar enviarlo a un área equivocada, invitándote a comunicarte directamente a atención ciudadana municipal.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2: INSTALACIÓN Y PERMISOS ==================== -->
+      <section class="section section-break" id="u-sec-2">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual de Usuario · Instalación y Permisos</span>
+          </div>
+          <span class="rb-right">Sección 02</span>
+        </div>
+
+        <div class="section-kicker">Primeros Pasos en Android</div>
+        <h2><span class="sec-num">02 ·</span>Cómo instalar la app en Android (APK) y otorgar permisos</h2>
+
+        <h3>Instalación paso a paso en tu teléfono Android</h3>
+        <ol>
+          <li><strong>Descarga el instalador:</strong> Obtén el archivo instalador (<strong>APK</strong>) de <strong>Celaya Innova</strong> desde el enlace oficial compartido.</li>
+          <li><strong>Abre el archivo:</strong> Toca la notificación de descarga completada o busca el archivo dentro de la carpeta <strong>Descargas</strong> (o <strong>Archivos</strong>) de tu celular.</li>
+          <li><strong>Autoriza la instalación directa:</strong> Si Android te muestra un aviso de seguridad, presiona <strong>Configuración</strong>, activa el interruptor <strong>"Permitir desde esta fuente"</strong> (o <em>"Instalar apps desconocidas"</em>) y regresa a la pantalla anterior.</li>
+          <li><strong>Finaliza y abre:</strong> Toca <strong>Instalar</strong>, espera unos segundos y presiona <strong>Abrir</strong> para comenzar a usarla.</li>
+        </ol>
+
+        <h3>Permisos que solicita Celaya Innova</h3>
+        <p>La aplicación solo te pedirá permisos cuando los necesites y únicamente para facilitar tu reporte:</p>
+
+        <div class="perm-grid">
+          <div class="perm-card">
+            <h4>Ubicación</h4>
+            <p>Se pide al abrir la app para llenar automáticamente la calle y colonia donde estás. Si decides no activarlo, siempre podrás escribir la dirección a mano.</p>
+          </div>
+          <div class="perm-card">
+            <h4>Cámara</h4>
+            <p>Se solicita la primera vez que presionas <strong>Cámara</strong> para tomar una fotografía del problema directamente en la calle.</p>
+          </div>
+          <div class="perm-card">
+            <h4>Galería / Fotos</h4>
+            <p>Se solicita la primera vez que presionas <strong>Galería</strong> si prefieres adjuntar una fotografía que ya habías tomado antes.</p>
+          </div>
+        </div>
+
+        <div class="shot-gallery" style="gap:28px; margin-top:14px;">
+          <figure class="shot-figure">
+            <div class="shot-frame">
+              <img src="images/01a_permiso_ubicacion.jpg" alt="Permiso de ubicación en Android" />
+            </div>
+            <figcaption class="shot-caption">Solicitud de permiso de ubicación al iniciar</figcaption>
+          </figure>
+          <figure class="shot-figure">
+            <div class="shot-frame">
+              <img src="images/01b_permiso_camara.jpg" alt="Permiso de cámara en Android" />
+            </div>
+            <figcaption class="shot-caption">Solicitud de permiso de cámara al tomar foto</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 3: LEVANTAR UN REPORTE ==================== -->
+      <section class="section section-break" id="u-sec-3">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual de Usuario · Cómo Levantar un Reporte</span>
+          </div>
+          <span class="rb-right">Sección 03</span>
+        </div>
+
+        <div class="section-kicker">Guía Paso a Paso</div>
+        <h2><span class="sec-num">03 ·</span>Paso a paso para levantar un reporte</h2>
+
+        <p>
+          Desde la pestaña principal <strong>Reportar</strong> (<em>"Nuevo reporte ciudadano"</em>), sigue estos cuatro pasos claros para enviar tu solicitud:
+        </p>
+
+        <!-- Paso 1 -->
+        <div class="step-card" style="padding:13px 15px; margin-bottom:12px;">
+          <div class="step-header">
+            <div class="step-pill">1</div>
+            <div class="step-title">Sube una fotografía o escribe qué pasa</div>
+            <span class="step-tag">Foto y/o texto</span>
+          </div>
+          <div class="step-split">
+            <div class="step-split-body">
+              <ul>
+                <li>En la tarjeta <strong>1. Fotografía de evidencia</strong> (<em>Recomendado</em>), toca <span class="ui-btn-ref">Cámara</span> para tomar la foto al instante o <span class="ui-btn-ref">Galería</span> para elegir una imagen guardada. Si deseas reemplazarla, usa <strong>Quitar</strong>, <strong>Tomar otra</strong> o <strong>Cambiar de galería</strong>.</li>
+                <li>En la tarjeta <strong>2. Descripción</strong> (<em>Opcional si subes foto</em>), puedes describir el problema con tus propias palabras (hasta 1,000 caracteres).</li>
+                <li><strong>Consejo útil:</strong> Puedes enviar solo foto, solo texto o ambos. Si adjuntas foto y escribes texto, asegúrate de que se refieran al mismo problema; si no coinciden, la app te avisará para corregirlo antes de seguir.</li>
+              </ul>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/02_captura_foto_y_descripcion.jpg" alt="Captura de foto y descripción" />
+              </div>
+              <figcaption class="shot-caption">Foto de evidencia y descripción</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="step-card" style="padding:13px 15px; margin-bottom:12px;">
+          <div class="step-header">
+            <div class="step-pill">2</div>
+            <div class="step-title">Verifica tu ubicación automática</div>
+            <span class="step-tag">Dirección precisa</span>
+          </div>
+          <div class="step-split">
+            <div class="step-split-body">
+              <ul>
+                <li>En la tarjeta <strong>3. Ubicación</strong>, la app detecta tu posición y muestra el aviso verde <strong>"Ubicación detectada"</strong> rellenando automáticamente <strong>Calle</strong>, <strong>Núm.</strong> y <strong>Colonia</strong>.</li>
+                <li>Si quieres ajustar algún dato o reportar otra dirección, toca cualquier recuadro para escribirlo o presiona <span class="ui-btn-ref">Actualizar</span> para detectar nuevamente tu punto actual.</li>
+                <li>Puedes añadir referencias en <strong>Entre calle 1 (opcional)</strong> y <strong>Entre calle 2 / ref.</strong> (por ejemplo: <em>"Frente al parque"</em>). Al terminar, toca el botón guinda <span class="ui-btn-ref">Revisar reporte</span>.</li>
+              </ul>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/03_ubicacion_automatica.jpg" alt="Ubicación detectada automáticamente" />
+              </div>
+              <figcaption class="shot-caption">Ubicación detectada y revisión</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="step-card" style="padding:13px 15px; margin-bottom:12px;">
+          <div class="step-header">
+            <div class="step-pill">3</div>
+            <div class="step-title">Revisa y confirma el resumen inteligente</div>
+            <span class="step-tag">Antes de enviar</span>
+          </div>
+          <div class="step-split">
+            <div class="step-split-body">
+              <ul>
+                <li>Al terminar de analizar tu evidencia (<em>"Revisando reporte..."</em>), se abrirá la ventana <strong>"Revisa tu reporte"</strong> con el <strong>área municipal asignada</strong>, el nivel de <strong>Prioridad</strong> (Alta, Media o Baja), el <strong>Tipo de reporte</strong> y el <strong>Tiempo estimado de atención</strong>.</li>
+                <li>Verás un resumen ya redactado dentro de <strong>Descripción (puedes editarla)</strong>; puedes modificar el texto si deseas agregar algún detalle adicional y comprobar la ubicación junto a tu fotografía.</li>
+                <li>Si el problema corresponde a agua o drenaje, aquí aparecerá el acceso directo a la <strong>Ventanilla Virtual de JUMAPA</strong>.</li>
+              </ul>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/04_resumen_inteligente_confirmacion.jpg" alt="Ventana Revisa tu reporte" />
+              </div>
+              <figcaption class="shot-caption">Resumen inteligente editable</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="step-card" style="padding:13px 15px; margin-bottom:0;">
+          <div class="step-header">
+            <div class="step-pill">4</div>
+            <div class="step-title">Guarda tus datos de contacto una sola vez y recibe tu Número de Folio</div>
+            <span class="step-tag">Confirmación oficial</span>
+          </div>
+          <ul style="margin-bottom:8px;">
+            <li>En la misma ventana, toca la sección desplegable <strong>Datos de contacto</strong> (<em>Opcional</em>) si deseas incluir tu <strong>Nombre completo</strong>, <strong>Teléfono</strong>, <strong>Correo electrónico</strong> y <strong>Domicilio del solicitante</strong>. Estos datos se guardan una sola vez en tu teléfono (verás la etiqueta <strong>Guardado</strong> en reportes futuros).</li>
+            <li>Presiona <span class="ui-btn-ref">Enviar reporte</span>. En unos segundos aparecerá la pantalla <strong>"¡Reporte enviado con éxito!"</strong> con tu <strong>Número de Folio oficial</strong> (ejemplo: <span class="folio-sample">#64952</span>), el área responsable y el tiempo estimado de atención.</li>
+            <li>Tu reporte se guarda automáticamente en la pestaña <strong>Mis Reportes</strong>. Toca <span class="ui-btn-ref">Ver en Mis Reportes</span> para seguirlo o <span class="ui-btn-ref">Hacer otro reporte</span> para levantar uno nuevo.</li>
+          </ul>
+          <div class="shot-gallery" style="gap:28px; margin-top:8px;">
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/05a_datos_contacto.jpg" alt="Datos de contacto opcionales" />
+              </div>
+              <figcaption class="shot-caption">Datos de contacto (opcional)</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/05b_folio_oficial.jpg" alt="Comprobante con Número de Folio oficial" />
+              </div>
+              <figcaption class="shot-caption">Comprobante con Folio oficial</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 4: MIS REPORTES ==================== -->
+      <section class="section section-break" id="u-sec-4">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual de Usuario · Seguimiento de Folios</span>
+          </div>
+          <span class="rb-right">Sección 04</span>
+        </div>
+
+        <div class="section-kicker">Transparencia en Tiempo Real</div>
+        <h2><span class="sec-num">04 ·</span>Cómo dar seguimiento en "Mis Reportes"</h2>
+
+        <p>
+          En la barra inferior de tu pantalla, toca la pestaña <strong>Mis Reportes</strong>. El pequeño círculo numérico te indica cuántos reportes has enviado desde tu celular.
+        </p>
+
+        <h3>¿Qué significa cada estado de tu reporte?</h3>
+        <p>
+          Al consultar el avance de un folio, verás una línea de progreso de tres pasos (o una tarjeta de aviso en caso de no proceder) con los comentarios más recientes del área municipal:
+        </p>
+
+        <!-- Representación visual fiel de SiacStatusBar.js -->
+        <div class="status-showcase">
+          <div class="timeline-row">
+            <div class="tl-node">
+              <div class="tl-dot" style="background:#9B2247;">1</div>
+              <div class="tl-label" style="color:#9B2247;">Recibido</div>
+              <div class="tl-sub">Registrado</div>
+            </div>
+            <div class="tl-line" style="background:#9B2247;"></div>
+            <div class="tl-node">
+              <div class="tl-dot" style="background:#A57F2C;">2</div>
+              <div class="tl-label" style="color:#A57F2C;">En proceso</div>
+              <div class="tl-sub">En atención</div>
+            </div>
+            <div class="tl-line" style="background:#1E5B4F;"></div>
+            <div class="tl-node">
+              <div class="tl-dot" style="background:#1E5B4F;">✓</div>
+              <div class="tl-label" style="color:#1E5B4F;">Resuelto</div>
+              <div class="tl-sub">Terminado</div>
+            </div>
+          </div>
+
+          <div class="status-grid">
+            <div class="status-card">
+              <span class="status-pill st-1">Recibido</span>
+              <p>Tu reporte fue recibido correctamente y está registrado en el municipio y listo para ser turnado al área responsable.</p>
+            </div>
+            <div class="status-card">
+              <span class="status-pill st-2">En proceso</span>
+              <p>Una cuadrilla municipal ya tiene asignado tu reporte y se encuentra trabajando en su atención.</p>
+            </div>
+            <div class="status-card">
+              <span class="status-pill st-3">Resuelto / Terminado</span>
+              <p>El reporte fue atendido y concluido por el área municipal correspondiente.</p>
+            </div>
+            <div class="status-card">
+              <span class="status-pill st-4">No procede</span>
+              <p>El reporte fue marcado como no procedente. Debajo verás el motivo u observación para verificar datos o levantar un nuevo reporte.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px; break-inside:avoid; page-break-inside:avoid;">
+          <div class="step-card" style="margin-bottom:0; padding:12px 13px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+            <div style="width:100%;">
+              <h3 style="margin:0 0 5px; font-size:10.6pt;">Cómo actualizar tus reportes guardados</h3>
+              <p style="font-size:8.6pt; line-height:1.45; margin-bottom:8px;">
+                En <strong>Mis reportes enviados</strong> verás cada reporte con su foto, <strong>Folio</strong>, prioridad, fecha, ubicación y barra de avance. Toca <span class="ui-btn-ref" style="font-size:8.2pt;">Actualizar</span> arriba a la derecha, <span class="ui-btn-ref" style="font-size:8.2pt;">Actualizar estado</span> en una tarjeta o <strong>desliza hacia abajo</strong>.
+              </p>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/06_mis_reportes_historial.jpg" alt="Historial en Mis Reportes" />
+              </div>
+              <figcaption class="shot-caption">Historial de reportes enviados</figcaption>
+            </figure>
+          </div>
+
+          <div class="step-card" style="margin-bottom:0; padding:12px 13px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+            <div style="width:100%;">
+              <h3 style="margin:0 0 5px; font-size:10.6pt;">Cómo consultar cualquier folio manualmente</h3>
+              <ol style="font-size:8.5pt; line-height:1.42; margin:0 0 8px 16px;">
+                <li style="margin-bottom:2px;">En <strong>"Consultar un folio"</strong>, escribe los números del folio (ej. <em>64952</em>).</li>
+                <li style="margin-bottom:2px;">Presiona <span class="ui-btn-ref" style="font-size:8.2pt;">Buscar</span> para ver la barra de avance y observaciones.</li>
+                <li style="margin-bottom:0;">Si el folio ya está en tu lista, su estado también se actualiza.</li>
+              </ol>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/07_consulta_folio_y_barra_estados.jpg" alt="Consulta manual de folio" />
+              </div>
+              <figcaption class="shot-caption">Búsqueda manual de cualquier folio</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 5: PREGUNTAS FRECUENTES ==================== -->
+      <section class="section section-break" id="u-sec-5">
+        <div class="running-banner">
+          <div class="rb-left">
+            <svg class="rb-logo" viewBox="0 0 789.6 235.2" aria-hidden="true"><use href="#logo-celaya-oficial" /></svg>
+            <span class="rb-title">Manual de Usuario · Preguntas Frecuentes</span>
+          </div>
+          <span class="rb-right">Sección 05</span>
+        </div>
+
+        <div class="section-kicker">Ayuda Rápida</div>
+        <h2><span class="sec-num">05 ·</span>Preguntas frecuentes (FAQ)</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">1. ¿Qué pasa si tomo una foto borrosa, oscura o que no es un problema municipal?</div>
+          <p class="faq-a">
+            Si subes una fotografía que no corresponde a un problema en vía pública (por ejemplo, una selfie, comida, un objeto dentro de casa o un texto de broma), la aplicación te mostrará el aviso <strong>"Reporte no válido"</strong> junto con un consejo práctico y el botón <span class="ui-btn-ref">Corregir reporte</span> para que puedas subir una evidencia clara.
+          </p>
+          <p class="faq-a">
+            Si el problema sí es real pero la foto salió muy oscura o borrosa, la app te sugerirá añadir más detalles en la descripción o tomar una foto más nítida. Además, si la foto muestra un problema y el texto describe otro distinto, te avisará para corregirlo antes de enviar.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <div class="step-split" style="align-items:flex-start;">
+            <div class="step-split-body">
+              <div class="faq-q">2. ¿Qué hago si quiero reportar una fuga de agua, falta de agua o coladera tapada?</div>
+              <p class="faq-a">
+                Puedes tomar la foto o escribir lo que ocurre en la misma pantalla de <strong>Reportar</strong>. La app reconocerá automáticamente que corresponde a <strong>JUMAPA Celaya</strong> y te mostrará la tarjeta especial con el botón <span class="ui-btn-ref">Ir a Ventanilla Virtual JUMAPA</span> para abrir su página oficial (<strong>ventanillavirtual.jumapacelaya.gob.mx/noagua</strong>) y registrar tu reporte directamente ahí.
+              </p>
+              <p class="faq-a" style="margin-top:8px;">
+                Además, en esa misma tarjeta podrás ver un resumen automático de tu reporte antes de dirigirte a la ventanilla virtual, o volver al formulario si deseas levantar otro reporte municipal.
+              </p>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-frame">
+                <img src="images/08_aviso_jumapa.jpg" alt="Atención por JUMAPA en Ventanilla Virtual" />
+              </div>
+              <figcaption class="shot-caption">Canalización directa a JUMAPA</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">3. ¿Cómo se protegen mis datos personales?</div>
+          <p class="faq-a">
+            <strong>Celaya Innova</strong> no te pide crear cuentas ni contraseñas. Los <strong>Datos de contacto</strong> (nombre, teléfono, correo y domicilio) son completamente <strong>opcionales</strong>: si decides escribirlos, se guardan únicamente en la memoria de tu propio teléfono para evitarte llenarlos cada vez, y solo se envían al Gobierno Municipal de Celaya cuando confirmas un reporte para dar seguimiento a tu folio.
+          </p>
+          <p class="faq-a">
+            De igual forma, tu ubicación solo se consulta para ayudarte a llenar la dirección del reporte, y tu cámara o galería únicamente se abren cuando tú decides agregar una fotografía.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">4. ¿Qué pasa si quiero reportar un bache o un semáforo descompuesto?</div>
+          <p class="faq-a">
+            Si el problema que reportas aún no está habilitado para envío automático desde la aplicación, Celaya Innova te lo indicará con claridad en lugar de canalizarlo a un área equivocada, invitándote a comunicarte directamente a atención ciudadana municipal.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">5. ¿Necesito conexión a internet para levantar o consultar un reporte?</div>
+          <p class="faq-a">
+            Sí. Necesitas conexión Wi-Fi o datos móviles para analizar tu fotografía, enviar el reporte al municipio, obtener tu Número de Folio oficial y actualizar el avance en <strong>Mis Reportes</strong>. Si por algún instante el sistema municipal estuviera saturado o en mantenimiento, tu reporte queda resguardado para enviarse en cuanto el servicio se restablezca.
+          </p>
+        </div>
+
+        <div class="doc-footer">
+          <span><strong>Celaya Innova — Reporte Ciudadano</strong> · Manual de Usuario v1.0.0</span>
+          <span>Gobierno Municipal de Celaya 2024–2027 · Diciembre 2026</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
