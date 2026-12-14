@@ -1,22 +1,46 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, RADIUS, SPACING } from '../theme/colors';
 
 const LOGO_CELAYA = require('../../assets/logo-celaya.png');
+const REQUIRED_TAPS = 5;
+const TAP_WINDOW_MS = 2000;
+const LONG_PRESS_MS = 3000;
 
 export default function AppHeader({ onLogoPress }) {
   const insets = useSafeAreaInsets();
+  const tapTimestampsRef = useRef([]);
+
+  const handleLogoTap = () => {
+    if (!onLogoPress) return;
+    const now = Date.now();
+    const recent = tapTimestampsRef.current.filter((t) => now - t <= TAP_WINDOW_MS);
+    recent.push(now);
+    if (recent.length >= REQUIRED_TAPS) {
+      tapTimestampsRef.current = [];
+      onLogoPress();
+    } else {
+      tapTimestampsRef.current = recent;
+    }
+  };
+
+  const handleLogoLongPress = () => {
+    if (!onLogoPress) return;
+    tapTimestampsRef.current = [];
+    onLogoPress();
+  };
 
   return (
     <View style={[styles.wrapper, { paddingTop: Math.max(insets.top, 10) + 6 }]}>
       <View style={styles.content}>
         <TouchableOpacity
           style={styles.logoPill}
-          onPress={onLogoPress}
-          activeOpacity={0.85}
+          onPress={handleLogoTap}
+          onLongPress={handleLogoLongPress}
+          delayLongPress={LONG_PRESS_MS}
+          activeOpacity={1}
           disabled={!onLogoPress}
-          accessibilityRole="button"
           accessibilityLabel="Logo Gobierno Municipal de Celaya 2024-2027"
         >
           <Image
@@ -28,7 +52,10 @@ export default function AppHeader({ onLogoPress }) {
 
         <View style={styles.titleGroup}>
           <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
-            Reporte Ciudadano
+            Celaya Innova • Reporte Ciudadano
+          </Text>
+          <Text style={styles.subtitle} numberOfLines={1}>
+            Gobierno Municipal 2024–2027
           </Text>
         </View>
       </View>
@@ -68,9 +95,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    textAlign: 'center',
     color: COLORS.textOnPrimary,
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: '700',
     letterSpacing: -0.2,
   },

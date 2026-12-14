@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -43,6 +43,20 @@ export default function ReportarScreen({
   const [errorForm, setErrorForm] = useState('');
   const [resultadoIA, setResultadoIA] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
+
+  // Refs para desplazar suavemente al campo enfocado arriba del teclado
+  const scrollViewRef = useRef(null);
+  const sectionOffsetsRef = useRef({ descripcion: 0, ubicacion: 0 });
+  const ubicacionRowOffsetsRef = useRef({ calleRow: 0, coloniaRow: 0, entrecallesRow: 0 });
+
+  const scrollToField = useCallback((targetY) => {
+    setTimeout(() => {
+      scrollViewRef.current?.scrollTo({
+        y: Math.max(0, targetY - 20),
+        animated: true,
+      });
+    }, 140);
+  }, []);
 
   const obtenerUbicacionActual = useCallback(async ({ mostrarAlerta = false } = {}) => {
     setGpsEstado('buscando');
@@ -255,9 +269,11 @@ export default function ReportarScreen({
   return (
     <KeyboardAvoidingView
       style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 24}
     >
       <ScrollView
+        ref={scrollViewRef}
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -350,7 +366,12 @@ export default function ReportarScreen({
         </View>
 
         {/* 2. Tarjeta de Descripción Opcional */}
-        <View style={styles.card}>
+        <View
+          style={styles.card}
+          onLayout={(e) => {
+            sectionOffsetsRef.current.descripcion = e.nativeEvent.layout.y;
+          }}
+        >
           <View style={styles.cardHeader}>
             <View style={styles.stepPill}>
               <Text style={styles.stepPillText}>2</Text>
@@ -366,6 +387,7 @@ export default function ReportarScreen({
               setDescripcion(text);
               if (errorForm) setErrorForm('');
             }}
+            onFocus={() => scrollToField(sectionOffsetsRef.current.descripcion)}
             placeholder="¿Qué sucede? Opcional si subes foto"
             placeholderTextColor={COLORS.textMuted}
             multiline
@@ -385,7 +407,12 @@ export default function ReportarScreen({
         </View>
 
         {/* 3. Tarjeta de Ubicación */}
-        <View style={styles.card}>
+        <View
+          style={styles.card}
+          onLayout={(e) => {
+            sectionOffsetsRef.current.ubicacion = e.nativeEvent.layout.y;
+          }}
+        >
           <View style={styles.cardHeader}>
             <View style={styles.stepPill}>
               <Text style={styles.stepPillText}>3</Text>
@@ -407,13 +434,24 @@ export default function ReportarScreen({
             </TouchableOpacity>
           </View>
 
-          <View style={styles.rowInputs}>
+          <View
+            style={styles.rowInputs}
+            onLayout={(e) => {
+              ubicacionRowOffsetsRef.current.calleRow = e.nativeEvent.layout.y;
+            }}
+          >
             <View style={[styles.inputGroup, { flex: 2.2 }]}>
               <Text style={styles.inputLabel}>Calle</Text>
               <TextInput
                 style={styles.input}
                 value={calle}
                 onChangeText={setCalle}
+                onFocus={() =>
+                  scrollToField(
+                    sectionOffsetsRef.current.ubicacion +
+                      ubicacionRowOffsetsRef.current.calleRow
+                  )
+                }
                 placeholder="Ej. Blvd. Adolfo López Mateos"
                 placeholderTextColor={COLORS.textMuted}
               />
@@ -425,6 +463,12 @@ export default function ReportarScreen({
                 style={styles.input}
                 value={numero}
                 onChangeText={setNumero}
+                onFocus={() =>
+                  scrollToField(
+                    sectionOffsetsRef.current.ubicacion +
+                      ubicacionRowOffsetsRef.current.calleRow
+                  )
+                }
                 placeholder="S/N"
                 placeholderTextColor={COLORS.textMuted}
                 keyboardType="number-pad"
@@ -432,24 +476,46 @@ export default function ReportarScreen({
             </View>
           </View>
 
-          <View style={styles.inputGroup}>
+          <View
+            style={styles.inputGroup}
+            onLayout={(e) => {
+              ubicacionRowOffsetsRef.current.coloniaRow = e.nativeEvent.layout.y;
+            }}
+          >
             <Text style={styles.inputLabel}>Colonia</Text>
             <TextInput
               style={styles.input}
               value={colonia}
               onChangeText={setColonia}
+              onFocus={() =>
+                scrollToField(
+                  sectionOffsetsRef.current.ubicacion +
+                    ubicacionRowOffsetsRef.current.coloniaRow
+                )
+              }
               placeholder="Ej. Zona Centro, Alameda, Las Fuentes..."
               placeholderTextColor={COLORS.textMuted}
             />
           </View>
 
-          <View style={styles.rowInputs}>
+          <View
+            style={styles.rowInputs}
+            onLayout={(e) => {
+              ubicacionRowOffsetsRef.current.entrecallesRow = e.nativeEvent.layout.y;
+            }}
+          >
             <View style={[styles.inputGroup, { flex: 1 }]}>
               <Text style={styles.inputLabel}>Entre calle 1 (opcional)</Text>
               <TextInput
                 style={styles.input}
                 value={entrecalle1}
                 onChangeText={setEntrecalle1}
+                onFocus={() =>
+                  scrollToField(
+                    sectionOffsetsRef.current.ubicacion +
+                      ubicacionRowOffsetsRef.current.entrecallesRow
+                  )
+                }
                 placeholder="Esquina o referencia"
                 placeholderTextColor={COLORS.textMuted}
               />
@@ -461,6 +527,12 @@ export default function ReportarScreen({
                 style={styles.input}
                 value={entrecalle2}
                 onChangeText={setEntrecalle2}
+                onFocus={() =>
+                  scrollToField(
+                    sectionOffsetsRef.current.ubicacion +
+                      ubicacionRowOffsetsRef.current.entrecallesRow
+                  )
+                }
                 placeholder="Frente a parque, etc."
                 placeholderTextColor={COLORS.textMuted}
               />
@@ -535,7 +607,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.lg,
-    paddingBottom: 32,
+    paddingBottom: 140,
   },
   introBlock: {
     marginBottom: SPACING.lg,

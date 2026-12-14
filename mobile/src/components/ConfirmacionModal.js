@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -61,6 +61,24 @@ export default function ConfirmacionModal({
   const [enviando, setEnviando] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState('');
   const [folioExito, setFolioExito] = useState(null);
+
+  const scrollViewRef = useRef(null);
+  const sectionOffsetsRef = useRef({ descripcion: 0, contacto: 0 });
+  const contactFieldOffsetsRef = useRef({
+    nombre: 0,
+    telefono: 0,
+    correo: 0,
+    domicilio: 0,
+  });
+
+  const scrollToModalField = (targetY) => {
+    setTimeout(() => {
+      scrollViewRef.current?.scrollTo({
+        y: Math.max(0, targetY - 20),
+        animated: true,
+      });
+    }, 140);
+  };
 
   useEffect(() => {
     if (visible && resultado) {
@@ -474,7 +492,12 @@ export default function ConfirmacionModal({
       )}
 
       {/* Descripción editable */}
-      <View style={styles.fieldBlock}>
+      <View
+        style={styles.fieldBlock}
+        onLayout={(e) => {
+          sectionOffsetsRef.current.descripcion = e.nativeEvent.layout.y;
+        }}
+      >
         <View style={styles.fieldHeaderRow}>
           <Text style={styles.fieldLabel}>Descripción (puedes editarla)</Text>
         </View>
@@ -482,6 +505,7 @@ export default function ConfirmacionModal({
           style={styles.textarea}
           value={descripcionFormal}
           onChangeText={setDescripcionFormal}
+          onFocus={() => scrollToModalField(sectionOffsetsRef.current.descripcion)}
           multiline
           numberOfLines={3}
           textAlignVertical="top"
@@ -516,7 +540,12 @@ export default function ConfirmacionModal({
       </View>
 
       {/* Sección colapsable de datos de contacto (AsyncStorage) */}
-      <View style={styles.contactCard}>
+      <View
+        style={styles.contactCard}
+        onLayout={(e) => {
+          sectionOffsetsRef.current.contacto = e.nativeEvent.layout.y;
+        }}
+      >
         <TouchableOpacity
           style={styles.contactHeader}
           onPress={() => setContactoAbierto((prev) => !prev)}
@@ -554,24 +583,46 @@ export default function ConfirmacionModal({
               Se guardan únicamente en tu dispositivo para no volver a pedirlos.
             </Text>
 
-            <View style={styles.inputGroup}>
+            <View
+              style={styles.inputGroup}
+              onLayout={(e) => {
+                contactFieldOffsetsRef.current.nombre = e.nativeEvent.layout.y;
+              }}
+            >
               <Text style={styles.smallLabel}>Nombre completo</Text>
               <TextInput
                 style={styles.input}
                 value={contacto.nombre}
                 onChangeText={(v) => setContacto((c) => ({ ...c, nombre: v }))}
+                onFocus={() =>
+                  scrollToModalField(
+                    sectionOffsetsRef.current.contacto +
+                      contactFieldOffsetsRef.current.nombre
+                  )
+                }
                 placeholder="Ej. María González López"
                 placeholderTextColor={COLORS.textMuted}
                 autoCapitalize="words"
               />
             </View>
 
-            <View style={styles.inputGroup}>
+            <View
+              style={styles.inputGroup}
+              onLayout={(e) => {
+                contactFieldOffsetsRef.current.telefono = e.nativeEvent.layout.y;
+              }}
+            >
               <Text style={styles.smallLabel}>Teléfono</Text>
               <TextInput
                 style={styles.input}
                 value={contacto.telefono}
                 onChangeText={(v) => setContacto((c) => ({ ...c, telefono: v }))}
+                onFocus={() =>
+                  scrollToModalField(
+                    sectionOffsetsRef.current.contacto +
+                      contactFieldOffsetsRef.current.telefono
+                  )
+                }
                 placeholder="Ej. 4611234567"
                 placeholderTextColor={COLORS.textMuted}
                 keyboardType="phone-pad"
@@ -579,12 +630,23 @@ export default function ConfirmacionModal({
               />
             </View>
 
-            <View style={styles.inputGroup}>
+            <View
+              style={styles.inputGroup}
+              onLayout={(e) => {
+                contactFieldOffsetsRef.current.correo = e.nativeEvent.layout.y;
+              }}
+            >
               <Text style={styles.smallLabel}>Correo electrónico</Text>
               <TextInput
                 style={styles.input}
                 value={contacto.correo}
                 onChangeText={(v) => setContacto((c) => ({ ...c, correo: v }))}
+                onFocus={() =>
+                  scrollToModalField(
+                    sectionOffsetsRef.current.contacto +
+                      contactFieldOffsetsRef.current.correo
+                  )
+                }
                 placeholder="correo@ejemplo.com"
                 placeholderTextColor={COLORS.textMuted}
                 keyboardType="email-address"
@@ -592,12 +654,23 @@ export default function ConfirmacionModal({
               />
             </View>
 
-            <View style={styles.inputGroup}>
+            <View
+              style={styles.inputGroup}
+              onLayout={(e) => {
+                contactFieldOffsetsRef.current.domicilio = e.nativeEvent.layout.y;
+              }}
+            >
               <Text style={styles.smallLabel}>Domicilio del solicitante</Text>
               <TextInput
                 style={styles.input}
                 value={contacto.domicilio}
                 onChangeText={(v) => setContacto((c) => ({ ...c, domicilio: v }))}
+                onFocus={() =>
+                  scrollToModalField(
+                    sectionOffsetsRef.current.contacto +
+                      contactFieldOffsetsRef.current.domicilio
+                  )
+                }
                 placeholder="Calle, número y colonia"
                 placeholderTextColor={COLORS.textMuted}
               />
@@ -674,6 +747,7 @@ export default function ConfirmacionModal({
       <KeyboardAvoidingView
         style={styles.backdrop}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 24 : 0}
       >
         <View
           style={[
@@ -710,6 +784,7 @@ export default function ConfirmacionModal({
           </View>
 
           <ScrollView
+            ref={scrollViewRef}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.scrollContent}
@@ -785,7 +860,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: SPACING.xl,
     paddingTop: SPACING.lg,
-    paddingBottom: SPACING.lg,
+    paddingBottom: 140,
   },
   topBadgesRow: {
     flexDirection: 'row',
