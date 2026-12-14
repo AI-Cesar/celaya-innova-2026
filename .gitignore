@@ -2,6 +2,8 @@
 .env
 .env.local
 .env.*.local
+backend/.env
+mobile/.env
 
 # Python
 __pycache__/
@@ -24,6 +26,17 @@ build/
 *.sqlite
 *.sqlite3
 backend/uploads/
+
+# Videos pesados, demos temporales y logs
+video_demo/
+remotion_demo/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.log
+logs/
 
 # Node / React Native / Expo
 node_modules/
